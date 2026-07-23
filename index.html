@@ -326,7 +326,7 @@
       padding: 1.2rem 1.2rem 1rem;
       border: 1px solid #f0ece8;
       transition: all 0.3s ease;
-      cursor: pointer;
+      cursor: default;
       scroll-snap-align: start;
       min-height: 220px;
     }
@@ -391,6 +391,7 @@
       font-weight: 500;
       color: #555;
       transition: all 0.2s;
+      cursor: default;
     }
 
     .color-card .color-numbers span:hover {
@@ -421,6 +422,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.2rem;
+      cursor: pointer;
     }
 
     .color-card .color-links a:hover {
@@ -1668,6 +1670,27 @@
         gap: 0.5rem;
       }
     }
+
+    /* ===== DESTAQUE DO PRODUTO ENCONTRADO ===== */
+    .product-found {
+      border-color: #0a7e3e !important;
+      border-width: 3px !important;
+      background: #f0faf5 !important;
+      animation: foundPulse 0.8s ease;
+    }
+
+    @keyframes foundPulse {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.03); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .filter-highlight {
+      background: #1e1e1e !important;
+      color: white !important;
+      border-color: #1e1e1e !important;
+    }
   </style>
 </head>
 <body>
@@ -2039,15 +2062,90 @@
       {"id":100,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"Oxidante L'Oréal Professionnel 20 Volumes","brand":"L'Oréal Professionnel","line":"Oxidante","indication":"Coloração e cobertura","url":"https://lista.mercadolivre.com.br/loreal-professionnel-oxidante-20-volumes"}
     ];
 
+    // ============================================
+    // DADOS DE COLORAÇÃO - COM PRODUTOS CORRIGIDOS
+    // ============================================
     const colorData = [
-      { id: 'c1', name: 'Louro Platinado', technique: 'Descoloração + Tonalização', swatch: '#e8e0d8', numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'], products: ['Blondifier Gloss Shampoo', 'Blondifier Gloss Mask', 'Silver Shampoo', 'Metal Detox Pre-Treatment'], treatment: 'Manutenção com Silver Shampoo 1x por semana + Máscara Hidratante', maintenance: 'Tonalização a cada 15-20 dias para manter o tom' },
-      { id: 'c2', name: 'Castanho Escuro Natural', technique: 'Coloração Permanente', swatch: '#3d2b1f', numbers: ['4.0', '4.1', 'iNOA 4.0'], products: ['Majirel 4.0', 'iNOA 4.0', 'Vitamino Color Shampoo', 'Vitamino Color Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara semanal', maintenance: 'Retoque a cada 4-6 semanas' },
-      { id: 'c3', name: 'Louro Mel', technique: 'Coloração + Reflexos', swatch: '#c4a882', numbers: ['7.0', '7.1', '8.0', 'Dia Color 7.0'], products: ['Majirel 7.0', 'Dia Color 7.0', 'NutriOil Shampoo', 'NutriOil Mask'], treatment: 'Hidratação intensa pós-coloração + Óleo reparador', maintenance: 'Retoque a cada 4 semanas + Hidratação semanal' },
-      { id: 'c4', name: 'Ruivo Intenso', technique: 'Coloração + Reflexos Cobre', swatch: '#b85a2a', numbers: ['6.4', '7.4', 'Majirel 6.4', 'Dia Color 6.4'], products: ['Majirel 6.4', 'Vitamino Color Shampoo', 'Absolut Repair Molecular Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara de reparação', maintenance: 'Retoque a cada 3-4 semanas + Proteção UV' },
-      { id: 'c5', name: 'Louro Claro Acinzentado', technique: 'Descoloração + Matizador', swatch: '#d4cec8', numbers: ['8.1', '9.1', 'Dia Light 9.11', 'Silver Shampoo'], products: ['Blondifier Cool Shampoo', 'Blondifier Cool Mask', 'Silver Shampoo', 'Metal Detox'], treatment: 'Shampoo matizador 2x por semana + Máscara hidratante', maintenance: 'Tonalização a cada 15-20 dias' },
-      { id: 'c6', name: 'Preto Intenso', technique: 'Coloração Permanente', swatch: '#1a1a1a', numbers: ['2.0', '1.0', 'iNOA 2.0', 'Majirel 2.0'], products: ['Majirel 2.0', 'iNOA 2.0', 'Inforcer Shampoo', 'Inforcer Mask'], treatment: 'Shampoo fortalecedor + Máscara de reparação', maintenance: 'Retoque a cada 4-6 semanas' },
-      { id: 'c7', name: 'Balayage Loiro', technique: 'Balayage + Tonalização', swatch: '#d4c4a8', numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'], products: ['Blondifier Gloss Shampoo', 'Metal Detox Oil', 'Absolut Repair Molecular Serum'], treatment: 'Hidratação profunda + Óleo finalizador', maintenance: 'Tonalização a cada 4-6 semanas' },
-      { id: 'c8', name: 'Castanho Médio Dourado', technique: 'Coloração + Reflexos Dourados', swatch: '#8b7355', numbers: ['5.0', '5.3', '6.0', 'Dia Color 5.0'], products: ['Majirel 5.0', 'Dia Color 5.0', 'Vitamino Color Shampoo', 'NutriOil Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara de nutrição', maintenance: 'Retoque a cada 4 semanas + Hidratação semanal' }
+      {
+        id: 'c1',
+        name: 'Louro Platinado',
+        technique: 'Descoloração + Tonalização',
+        swatch: '#e8e0d8',
+        numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'],
+        products: ['Blondifier Gloss Shampoo', 'Blondifier Gloss Mask', 'Silver Shampoo', 'Metal Detox Pre-Treatment'],
+        treatment: 'Manutenção com Silver Shampoo 1x por semana + Máscara Hidratante',
+        maintenance: 'Tonalização a cada 15-20 dias para manter o tom'
+      },
+      {
+        id: 'c2',
+        name: 'Castanho Escuro Natural',
+        technique: 'Coloração Permanente',
+        swatch: '#3d2b1f',
+        numbers: ['4.0', '4.1', 'Majirel 4.0'],
+        products: ['Majirel 4.0', 'Vitamino Color Shampoo', 'Vitamino Color Mask'],
+        treatment: 'Shampoo para cabelos coloridos + Máscara semanal',
+        maintenance: 'Retoque a cada 4-6 semanas'
+      },
+      {
+        id: 'c3',
+        name: 'Louro Mel',
+        technique: 'Coloração + Reflexos',
+        swatch: '#c4a882',
+        numbers: ['7.0', '7.1', '8.0', 'Dia Color 7.0'],
+        products: ['Majirel 7.0', 'Dia Color 7.0', 'NutriOil Shampoo', 'NutriOil Mask'],
+        treatment: 'Hidratação intensa pós-coloração + Óleo reparador',
+        maintenance: 'Retoque a cada 4 semanas + Hidratação semanal'
+      },
+      {
+        id: 'c4',
+        name: 'Ruivo Intenso',
+        technique: 'Coloração + Reflexos Cobre',
+        swatch: '#b85a2a',
+        numbers: ['6.4', '7.4', 'Majirel 6.4'],
+        products: ['Vitamino Color Shampoo', 'Absolut Repair Molecular Mask'],
+        treatment: 'Shampoo para cabelos coloridos + Máscara de reparação',
+        maintenance: 'Retoque a cada 3-4 semanas + Proteção UV'
+      },
+      {
+        id: 'c5',
+        name: 'Louro Claro Acinzentado',
+        technique: 'Descoloração + Matizador',
+        swatch: '#d4cec8',
+        numbers: ['8.1', '9.1', 'Dia Light 9.11', 'Silver Shampoo'],
+        products: ['Blondifier Cool Shampoo', 'Blondifier Cool Mask', 'Silver Shampoo', 'Metal Detox Shampoo'],
+        treatment: 'Shampoo matizador 2x por semana + Máscara hidratante',
+        maintenance: 'Tonalização a cada 15-20 dias'
+      },
+      {
+        id: 'c6',
+        name: 'Preto Intenso',
+        technique: 'Coloração Permanente',
+        swatch: '#1a1a1a',
+        numbers: ['2.0', '1.0'],
+        products: ['Inforcer Shampoo', 'Inforcer Mask'],
+        treatment: 'Shampoo fortalecedor + Máscara de reparação',
+        maintenance: 'Retoque a cada 4-6 semanas'
+      },
+      {
+        id: 'c7',
+        name: 'Balayage Loiro',
+        technique: 'Balayage + Tonalização',
+        swatch: '#d4c4a8',
+        numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'],
+        products: ['Blondifier Gloss Shampoo', 'Metal Detox Oil', 'Absolut Repair Molecular Serum'],
+        treatment: 'Hidratação profunda + Óleo finalizador',
+        maintenance: 'Tonalização a cada 4-6 semanas'
+      },
+      {
+        id: 'c8',
+        name: 'Castanho Médio Dourado',
+        technique: 'Coloração + Reflexos Dourados',
+        swatch: '#8b7355',
+        numbers: ['5.0', '5.3', '6.0'],
+        products: ['Majirel 5.0', 'Vitamino Color Shampoo', 'NutriOil Mask'],
+        treatment: 'Shampoo para cabelos coloridos + Máscara de nutrição',
+        maintenance: 'Retoque a cada 4 semanas + Hidratação semanal'
+      }
     ];
 
     const quizQuestions = [
@@ -2088,16 +2186,13 @@
     // ============================================
 
     function navigateTo(page) {
-      // Esconder todas as páginas
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
 
-      // Mostrar a página alvo
       const targetPage = document.getElementById(`page-${page}`);
       if (targetPage) {
         targetPage.classList.add('active');
       }
 
-      // Atualizar navegação
       document.querySelectorAll('.main-nav button').forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.page === page) {
@@ -2107,7 +2202,6 @@
 
       currentPage = page;
 
-      // Renderizar conteúdo específico da página
       if (page === 'home') {
         renderHomeCarousel();
         renderHomeColors();
@@ -2120,12 +2214,49 @@
         renderColoracaoColors();
       }
 
-      // Scroll para o topo
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // ============================================
-    // CARROSSEL DE CORES (genérico)
+    // FUNÇÃO PRINCIPAL: BUSCAR PRODUTO E REDIRECIONAR
+    // ============================================
+
+    function findAndShowProduct(productName) {
+      // Busca o produto pelo nome (case insensitive)
+      const foundProduct = products.find(p => 
+        p.name.toLowerCase().includes(productName.toLowerCase()) ||
+        productName.toLowerCase().includes(p.name.toLowerCase())
+      );
+
+      if (foundProduct) {
+        // Navega para a página de produtos
+        navigateTo('produtos');
+        
+        // Aguarda a renderização e destaca o produto
+        setTimeout(() => {
+          const card = document.querySelector(`#page-produtos .card[data-product-id="${foundProduct.id}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('product-found');
+            showToast(`🎯 Encontrado: ${foundProduct.name}`, 3000);
+            setTimeout(() => card.classList.remove('product-found'), 2000);
+          } else {
+            // Se não encontrou o card, aplica filtro pela linha
+            const lineFilter = document.getElementById('lineFilter');
+            if (lineFilter && foundProduct.line) {
+              lineFilter.value = foundProduct.line;
+              lineFilter.dispatchEvent(new Event('change'));
+              showToast(`🔍 Filtrado por: ${foundProduct.line}`, 2000);
+            }
+          }
+        }, 500);
+      } else {
+        showToast(`❌ Produto "${productName}" não encontrado na base`, 3000);
+      }
+    }
+
+    // ============================================
+    // CARROSSEL DE CORES
     // ============================================
 
     function renderColorCarousel(containerId, colors) {
@@ -2144,7 +2275,11 @@
             ${c.numbers.map(n => `<span>${n}</span>`).join('')}
           </div>
           <div class="color-links">
-            ${c.products.map(p => `<a href="#" onclick="showToast('🔍 ${p} - Link para compra', 3000); return false;">🛒 ${p}</a>`).join('')}
+            ${c.products.map(p => `
+              <a href="#" onclick="findAndShowProduct('${p}'); return false;">
+                🛒 ${p}
+              </a>
+            `).join('')}
           </div>
           <button class="color-expand-btn" onclick="toggleColorDetails('${c.id}')" aria-expanded="false">
             ▼ Ver tratamentos e manutenção
@@ -2186,7 +2321,7 @@
     }
 
     // ============================================
-    // CARROSSEL DE PRODUTOS (genérico)
+    // CARROSSEL DE PRODUTOS
     // ============================================
 
     function renderProductCarousel(containerId, productsList, recommended = []) {
@@ -2214,17 +2349,20 @@
         `;
       }).join('');
 
-      // Eventos de clique nos cards
       container.querySelectorAll('.carousel-card').forEach(card => {
         card.addEventListener('click', function() {
           const productId = parseInt(this.dataset.productId);
           const product = products.find(p => p.id === productId);
           if (product) {
-            showToast(`🔍 ${product.name}`, 2000);
-            // Se estiver na página de produtos, destaca o card
-            if (currentPage === 'produtos') {
-              scrollToProduct(productId);
-            }
+            navigateTo('produtos');
+            setTimeout(() => {
+              const card = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
+              if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('product-found');
+                setTimeout(() => card.classList.remove('product-found'), 2000);
+              }
+            }, 500);
           }
         });
       });
@@ -2310,7 +2448,6 @@
 
       grid.innerHTML = html;
 
-      // Eventos dos botões "Saiba mais"
       grid.querySelectorAll('.btn-saiba-mais').forEach(btn => {
         btn.addEventListener('click', function() {
           const product = JSON.parse(this.dataset.product);
@@ -2318,34 +2455,10 @@
         });
       });
 
-      // Aplicar visualização
       if (isListView) {
         grid.classList.add('view-list');
       } else {
         grid.classList.remove('view-list');
-      }
-    }
-
-    function scrollToProduct(productId) {
-      const targetCard = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
-      if (targetCard) {
-        // Navegar para a página de produtos se não estiver nela
-        if (currentPage !== 'produtos') {
-          navigateTo('produtos');
-          // Aguardar renderização
-          setTimeout(() => {
-            const card = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
-            if (card) {
-              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              card.classList.add('highlight');
-              setTimeout(() => card.classList.remove('highlight'), 800);
-            }
-          }, 400);
-        } else {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetCard.classList.add('highlight');
-          setTimeout(() => targetCard.classList.remove('highlight'), 800);
-        }
       }
     }
 
@@ -2388,7 +2501,6 @@
         });
       }
 
-      // Botão limpar recomendações
       const clearBtn = document.getElementById('clearRecommendationsBtn');
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
@@ -2460,7 +2572,6 @@
 
       container.innerHTML = html;
 
-      // Eventos das opções
       container.querySelectorAll('.quiz-options label').forEach(label => {
         label.addEventListener('click', function() {
           const radio = this.querySelector('input[type="radio"]');
@@ -2478,7 +2589,6 @@
         });
       });
 
-      // Progresso
       let dots = '';
       quizQuestions.forEach((_, i) => {
         let cls = 'dot';
@@ -2489,7 +2599,6 @@
       progress.innerHTML = dots;
       progress.setAttribute('aria-valuenow', Object.keys(answers).length);
 
-      // Status
       const answered = Object.keys(answers).length;
       if (answered === quizQuestions.length) {
         status.textContent = '✅ Todas respondidas!';
@@ -2503,7 +2612,6 @@
 
       counter.textContent = `${index + 1} / ${quizQuestions.length}`;
 
-      // Botões
       const hasAnswer = !!answers[q.id];
       prevBtn.disabled = index === 0;
 
@@ -2688,8 +2796,15 @@
       resultProducts.querySelectorAll('.rec-card').forEach(card => {
         card.addEventListener('click', function() {
           const productId = parseInt(this.dataset.productId);
-          scrollToProduct(productId);
-          showToast(`🔍 ${products.find(p => p.id === productId)?.name}`, 2000);
+          navigateTo('produtos');
+          setTimeout(() => {
+            const card = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('product-found');
+              setTimeout(() => card.classList.remove('product-found'), 2000);
+            }
+          }, 500);
         });
       });
 
@@ -2697,7 +2812,6 @@
 
       showToast(`🎯 ${currentRecommendations.length} produtos recomendados!`, 3000);
 
-      // Atualizar carrossel e grade se estiver na página de produtos
       if (currentPage === 'produtos') {
         renderProdutosGrid();
         renderProdutosCarousel();
@@ -2720,7 +2834,6 @@
       populateLines();
       setupFilters();
 
-      // Renderizar página inicial
       renderHomeCarousel();
       renderHomeColors();
       renderProdutosCarousel();
@@ -2728,7 +2841,6 @@
       renderColoracaoColors();
       renderQuizQuestion(0);
 
-      // Expor funções globalmente
       window.navigateTo = navigateTo;
       window.scrollCarousel = scrollCarousel;
       window.scrollColorCarousel = scrollColorCarousel;
@@ -2739,9 +2851,8 @@
       window.prevQuestion = prevQuestion;
       window.resetQuiz = resetQuiz;
       window.submitQuiz = submitQuiz;
-      window.scrollToProduct = scrollToProduct;
+      window.findAndShowProduct = findAndShowProduct;
 
-      // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft' && currentPage === 'produtos') {
           const track = document.getElementById('produtosCarouselTrack');
@@ -2757,6 +2868,7 @@
       console.log(`📦 ${products.length} produtos carregados`);
       console.log(`🎨 ${colorData.length} técnicas de coloração`);
       console.log(`🧐 ${quizQuestions.length} perguntas no quiz`);
+      console.log('🔗 Clique nos produtos das cores para encontrar o produto na lista!');
     }
 
     document.addEventListener('DOMContentLoaded', init);
