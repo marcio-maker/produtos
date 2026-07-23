@@ -103,19 +103,53 @@
       font-weight: 600;
     }
 
-    .color-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* Carrossel de Cores */
+    .color-carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 0.5rem 0;
+    }
+
+    .color-carousel-track {
+      display: flex;
       gap: 1.2rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.5rem;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scroll-snap-type: x mandatory;
+    }
+
+    .color-carousel-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .color-carousel-track::-webkit-scrollbar-track {
+      background: #f0ece8;
+      border-radius: 10px;
+    }
+
+    .color-carousel-track::-webkit-scrollbar-thumb {
+      background: #d0ccc8;
+      border-radius: 10px;
+    }
+
+    .color-carousel-track::-webkit-scrollbar-thumb:hover {
+      background: #b0aca8;
     }
 
     .color-card {
+      flex: 0 0 280px;
       background: #faf8f6;
       border-radius: 20px;
       padding: 1.2rem 1.2rem 1rem;
       border: 1px solid #f0ece8;
       transition: all 0.3s ease;
       cursor: pointer;
+      scroll-snap-align: start;
+      min-height: 220px;
     }
 
     .color-card:hover {
@@ -270,6 +304,35 @@
       color: #333;
       min-width: 80px;
     }
+
+    .color-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: 1px solid #e0dcd8;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      color: #555;
+    }
+
+    .color-nav-btn:hover {
+      background: #1e1e1e;
+      color: white;
+      border-color: #1e1e1e;
+    }
+
+    .color-nav-btn.prev { left: 4px; }
+    .color-nav-btn.next { right: 4px; }
 
     /* ===== QUIZ ===== */
     .quiz-section {
@@ -666,7 +729,7 @@
       display: none;
     }
 
-    /* ===== CARROSSEL ===== */
+    /* ===== CARROSSEL DE PRODUTOS ===== */
     .carousel-section {
       margin-bottom: 2.5rem;
     }
@@ -711,10 +774,11 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
+      scroll-snap-type: x mandatory;
     }
 
     .carousel-track::-webkit-scrollbar {
-      height: 4px;
+      height: 6px;
     }
 
     .carousel-track::-webkit-scrollbar-track {
@@ -727,6 +791,10 @@
       border-radius: 10px;
     }
 
+    .carousel-track::-webkit-scrollbar-thumb:hover {
+      background: #b0aca8;
+    }
+
     .carousel-card {
       flex: 0 0 220px;
       background: #faf8f6;
@@ -736,6 +804,8 @@
       transition: all 0.3s;
       cursor: pointer;
       position: relative;
+      scroll-snap-align: start;
+      min-height: 140px;
     }
 
     .carousel-card:hover {
@@ -877,6 +947,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 1.8rem;
+    }
+
+    /* View List */
+    .grid.view-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .grid.view-list .card {
+      max-width: 100%;
     }
 
     .card {
@@ -1098,8 +1179,41 @@
     }
 
     /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      
+      .color-card {
+        flex: 0 0 240px;
+      }
+      
+      .carousel-card {
+        flex: 0 0 180px;
+      }
+    }
+
     @media (max-width: 600px) {
       body { padding: 1rem; }
+      
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+      
+      .card {
+        padding: 1rem 0.8rem 0.8rem;
+      }
+      
+      .card h3 {
+        font-size: 0.9rem;
+      }
+      
+      .card .card-number {
+        display: none;
+      }
+      
       .filters {
         flex-direction: column;
         align-items: stretch;
@@ -1107,105 +1221,201 @@
         padding: 1rem 1.2rem;
         gap: 0.8rem;
       }
+      
       .filter-group {
         flex-wrap: wrap;
       }
+      
       .stats {
         margin-left: 0;
         text-align: center;
       }
+      
       .card-actions {
         flex-direction: column;
         align-items: stretch;
       }
+      
       .url-link {
         white-space: normal;
         text-align: center;
         justify-content: center;
       }
+      
       .btn-saiba-mais {
         justify-content: center;
       }
+      
       .quiz-options {
         flex-direction: column;
         gap: 0.4rem;
       }
+      
       .quiz-options label {
         width: 100%;
         justify-content: center;
       }
+      
       .quiz-nav {
         flex-direction: column;
         align-items: stretch;
       }
+      
       .quiz-counter {
         margin-left: 0;
         text-align: center;
       }
+      
       .quiz-nav .btn-quiz,
       .quiz-nav .btn-quiz-secondary,
       .quiz-nav .btn-quiz-success {
         justify-content: center;
       }
-      .carousel-card {
-        flex: 0 0 160px;
+      
+      .color-card {
+        flex: 0 0 200px;
+        padding: 0.8rem;
       }
+      
+      .carousel-card {
+        flex: 0 0 150px;
+        padding: 0.6rem;
+      }
+      
+      .carousel-card h4 {
+        font-size: 0.75rem;
+      }
+      
       .carousel-nav-btn {
         display: none;
       }
+      
+      .color-nav-btn {
+        display: none;
+      }
+      
       .carousel-header .carousel-hint {
         display: none;
       }
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      
       .header-badge {
         display: none;
       }
+      
       .quiz-header {
         flex-direction: column;
         align-items: flex-start;
       }
+      
       .quiz-result .recommended-products {
         flex-direction: column;
       }
+      
       .quiz-result .rec-card {
         justify-content: center;
       }
+      
       .recommended-section-title {
         font-size: 0.9rem;
       }
-      .card .card-number {
-        display: none;
-      }
+      
       .grid-header {
         flex-direction: column;
         align-items: stretch;
         gap: 0.5rem;
       }
+      
       .grid-header .view-toggle {
         justify-content: center;
       }
-      .color-grid {
-        grid-template-columns: 1fr;
-      }
+      
       .color-section-header {
         flex-direction: column;
         align-items: flex-start;
       }
+      
       .color-card .color-top {
         flex-wrap: wrap;
         gap: 0.3rem;
       }
+      
+      .color-section {
+        padding: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      
+      .card {
+        padding: 0.8rem 0.6rem 0.6rem;
+      }
+      
+      .card h3 {
+        font-size: 0.8rem;
+      }
+      
+      .brand-line {
+        font-size: 0.7rem;
+      }
+      
+      .indication {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.6rem;
+      }
+      
+      .badge {
+        font-size: 0.55rem;
+        padding: 0.1rem 0.6rem;
+      }
+      
+      .card-actions .url-link,
+      .card-actions .btn-saiba-mais {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.6rem;
+      }
+      
+      .color-card {
+        flex: 0 0 170px;
+        padding: 0.6rem;
+        min-height: 180px;
+      }
+      
+      .color-card h4 {
+        font-size: 0.8rem;
+      }
+      
+      .color-card .color-numbers span {
+        font-size: 0.6rem;
+        padding: 0.05rem 0.5rem;
+      }
+      
+      .carousel-card {
+        flex: 0 0 130px;
+        padding: 0.5rem;
+        min-height: 110px;
+      }
+      
+      .carousel-card h4 {
+        font-size: 0.7rem;
+      }
+      
+      .carousel-card .carousel-line {
+        font-size: 0.6rem;
+      }
+      
+      .carousel-card .carousel-indication {
+        font-size: 0.55rem;
+      }
     }
 
     @media (max-width: 400px) {
-      .carousel-card {
-        flex: 0 0 140px;
-        padding: 0.6rem;
-      }
-      .carousel-card h4 {
-        font-size: 0.75rem;
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
       }
     }
   </style>
@@ -1214,61 +1424,65 @@
 <div class="container">
 
   <!-- ===== TOAST ===== -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
   <!-- ===== HEADER ===== -->
-  <header>
+  <header role="banner">
     <h1>🧴 L'Oréal Pro <span>100+</span></h1>
     <div class="header-badge">✨ Encontre seu produto ideal</div>
   </header>
 
   <!-- ===== COLORAÇÃO SECTION ===== -->
-  <div class="color-section" id="colorSection">
+  <section class="color-section" id="colorSection" aria-label="Técnicas de Coloração">
     <div class="color-section-header">
       <h2>🎨 Coloração <small>técnicas e combinações</small></h2>
       <span class="color-badge" id="colorCount">8 técnicas</span>
     </div>
-    <div class="color-grid" id="colorGrid">
-      <!-- Cards serão inseridos via JS -->
+    <div class="color-carousel-wrapper">
+      <button class="color-nav-btn prev" id="colorPrev" aria-label="Anterior">‹</button>
+      <button class="color-nav-btn next" id="colorNext" aria-label="Próximo">›</button>
+      <div class="color-carousel-track" id="colorTrack" role="list">
+        <!-- Cards serão inseridos via JS -->
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- ===== QUIZ ===== -->
-  <div class="quiz-section" id="quizSection">
+  <section class="quiz-section" id="quizSection" aria-label="Quiz para recomendação de produtos">
     <div class="quiz-header">
       <h2>🧐 Quiz <small>descubra seu produto ideal</small></h2>
-      <span class="quiz-status" id="quizStatus">Pergunta 1 de 7</span>
+      <span class="quiz-status" id="quizStatus" aria-live="polite">Pergunta 1 de 7</span>
     </div>
 
-    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-progress" id="quizProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="7"></div>
 
-    <div class="quiz-question-container" id="quizContainer">
+    <div class="quiz-question-container" id="quizContainer" role="form">
       <!-- Pergunta atual via JS -->
     </div>
 
     <div class="quiz-nav">
-      <button class="btn-quiz-secondary" id="quizResetBtn">↺ Recomeçar</button>
-      <button class="btn-quiz" id="quizPrevBtn" disabled>← Anterior</button>
-      <button class="btn-quiz" id="quizNextBtn">Próxima →</button>
-      <button class="btn-quiz-success" id="quizSubmitBtn" style="display:none;">🎯 Ver Recomendações</button>
-      <span class="quiz-counter" id="quizCounter">1 / 7</span>
+      <button class="btn-quiz-secondary" id="quizResetBtn" aria-label="Reiniciar quiz">↺ Recomeçar</button>
+      <button class="btn-quiz" id="quizPrevBtn" disabled aria-label="Pergunta anterior">← Anterior</button>
+      <button class="btn-quiz" id="quizNextBtn" aria-label="Próxima pergunta">Próxima →</button>
+      <button class="btn-quiz-success" id="quizSubmitBtn" style="display:none;" aria-label="Ver recomendações">🎯 Ver Recomendações</button>
+      <span class="quiz-counter" id="quizCounter" aria-live="polite">1 / 7</span>
     </div>
 
-    <div class="quiz-result" id="quizResult">
+    <div class="quiz-result" id="quizResult" role="region" aria-label="Resultados da recomendação">
       <div class="result-header">
         <h3>✨ Produtos recomendados para você</h3>
         <span class="result-badge" id="resultBadge">6 produtos</span>
       </div>
       <p class="result-desc" id="quizResultDesc">Com base nas suas respostas, selecionamos os melhores produtos para o seu cabelo:</p>
-      <div class="recommended-products" id="quizResultProducts"></div>
+      <div class="recommended-products" id="quizResultProducts" role="list"></div>
     </div>
-  </div>
+  </section>
 
   <!-- ===== FILTROS ===== -->
-  <div class="filters">
+  <div class="filters" role="search" aria-label="Filtros de produtos">
     <div class="filter-group">
       <label for="categoryFilter">Categoria</label>
-      <select id="categoryFilter">
+      <select id="categoryFilter" aria-label="Filtrar por categoria">
         <option value="all">Todas</option>
         <option value="Shampoo">Shampoo</option>
         <option value="Condicionador">Condicionador</option>
@@ -1282,142 +1496,142 @@
 
     <div class="filter-group">
       <label for="lineFilter">Linha</label>
-      <select id="lineFilter">
+      <select id="lineFilter" aria-label="Filtrar por linha">
         <option value="all">Todas</option>
       </select>
     </div>
 
-    <div class="stats" id="statsCount">0 produtos</div>
-    <button class="clear-recommendations hidden" id="clearRecommendationsBtn">✕ Limpar recomendações</button>
+    <span class="stats" id="statsCount" aria-live="polite">0 produtos</span>
+    <button class="clear-recommendations hidden" id="clearRecommendationsBtn" aria-label="Limpar recomendações">✕ Limpar recomendações</button>
   </div>
 
-  <!-- ===== CARROSSEL ===== -->
-  <div class="carousel-section">
+  <!-- ===== CARROSSEL DE PRODUTOS ===== -->
+  <section class="carousel-section" aria-label="Carrossel de produtos">
     <div class="carousel-header">
       <h3>📦 Todos os produtos <span class="carousel-hint">(arraste para o lado)</span></h3>
-      <span style="font-size:0.75rem;color:#bbb;" id="carouselCount">100 produtos</span>
+      <span style="font-size:0.75rem;color:#bbb;" id="carouselCount" aria-live="polite">100 produtos</span>
     </div>
     <div class="carousel-wrapper">
-      <button class="carousel-nav-btn prev" id="carouselPrev">‹</button>
-      <button class="carousel-nav-btn next" id="carouselNext">›</button>
-      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-nav-btn prev" id="carouselPrev" aria-label="Anterior">‹</button>
+      <button class="carousel-nav-btn next" id="carouselNext" aria-label="Próximo">›</button>
+      <div class="carousel-track" id="carouselTrack" role="list"></div>
     </div>
-  </div>
+  </section>
 
   <!-- ===== GRADE ===== -->
   <div class="grid-header">
     <h3>📋 Lista de Produtos</h3>
-    <div class="view-toggle">
-      <button class="active" data-view="grid">📐 Grade</button>
-      <button data-view="list">📄 Lista</button>
+    <div class="view-toggle" role="group" aria-label="Alternar visualização">
+      <button class="active" data-view="grid" aria-label="Visualização em grade">📐 Grade</button>
+      <button data-view="list" aria-label="Visualização em lista">📄 Lista</button>
     </div>
   </div>
-  <div class="grid" id="productGrid"></div>
+  <div class="grid" id="productGrid" role="list"></div>
 </div>
 
 <script>
   // ---------- DADOS (100 produtos) ----------
   const products = [
-  {"id":1,"category":"Shampoo","subcategory":"Absolut Repair Shampoo 300ml","name":"Absolut Repair Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-300ml"},
-  {"id":2,"category":"Shampoo","subcategory":"Absolut Repair Shampoo 500ml","name":"Absolut Repair Shampoo 500ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-500ml"},
-  {"id":3,"category":"Shampoo","subcategory":"Metal Detox Shampoo 300ml","name":"Metal Detox Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-shampoo"},
-  {"id":4,"category":"Shampoo","subcategory":"Vitamino Color Shampoo 300ml","name":"Vitamino Color Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-shampoo"},
-  {"id":5,"category":"Shampoo","subcategory":"Inforcer Shampoo 300ml","name":"Inforcer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis e com quebra","url":"https://lista.mercadolivre.com.br/loreal-inforcer-shampoo"},
-  {"id":6,"category":"Shampoo","subcategory":"NutriOil Shampoo 300ml","name":"NutriOil Shampoo 300ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos e ressecados","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-shampoo"},
-  {"id":7,"category":"Shampoo","subcategory":"Pro Longer Shampoo 300ml","name":"Pro Longer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Cabelos longos e pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-shampoo"},
-  {"id":8,"category":"Shampoo","subcategory":"Absolut Repair Molecular Shampoo","name":"Absolut Repair Molecular Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Cabelos muito danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-shampoo"},
-  {"id":9,"category":"Shampoo","subcategory":"Scalp Advanced Anti-Oiliness Shampoo","name":"Scalp Advanced Anti-Oiliness Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Oleosidade do couro cabeludo","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-shampoo"},
-  {"id":10,"category":"Shampoo","subcategory":"Scalp Advanced Anti-Dandruff Shampoo","name":"Scalp Advanced Anti-Dandruff Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Caspa e descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-shampoo"},
-  {"id":11,"category":"Shampoo","subcategory":"Scalp Advanced Anti-Discomfort Shampoo","name":"Scalp Advanced Anti-Discomfort Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Couro cabeludo sensível","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-shampoo"},
-  {"id":12,"category":"Shampoo","subcategory":"Blondifier Gloss Shampoo","name":"Blondifier Gloss Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros e cabelos descoloridos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-shampoo"},
-  {"id":13,"category":"Shampoo","subcategory":"Blondifier Cool Shampoo","name":"Blondifier Cool Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-shampoo"},
-  {"id":14,"category":"Shampoo","subcategory":"Silver Shampoo","name":"Silver Shampoo","brand":"L'Oréal Professionnel","line":"Serie Expert Silver","indication":"Neutralização de tons amarelados","url":"https://lista.mercadolivre.com.br/loreal-professionnel-silver-shampoo"},
-  {"id":15,"category":"Shampoo","subcategory":"Curl Expression Shampoo","name":"Curl Expression Shampoo","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados e crespos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-shampoo"},
-  {"id":16,"category":"Shampoo","subcategory":"Vitamino Color Soft Cleanser","name":"Vitamino Color Soft Cleanser","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-soft-cleanser"},
-  {"id":17,"category":"Shampoo","subcategory":"Metal Detox Anti-Metal Cleansing Cream","name":"Metal Detox Anti-Metal Cleansing Cream","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-química","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-anti-metal-cleansing-cream"},
-  {"id":18,"category":"Shampoo","subcategory":"Absolut Repair Instant Resurfacing Shampoo","name":"Absolut Repair Instant Resurfacing Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e maciez","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-instant-resurfacing-shampoo"},
-  {"id":19,"category":"Shampoo","subcategory":"Pro Longer Renewing Shampoo","name":"Pro Longer Renewing Shampoo","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-renewing-shampoo"},
-  {"id":20,"category":"Shampoo","subcategory":"Aminexil Advanced Shampoo","name":"Aminexil Advanced Shampoo","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Queda e afinamento aparente","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-shampoo"},
-  {"id":21,"category":"Condicionador","subcategory":"Absolut Repair Conditioner","name":"Absolut Repair Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-conditioner"},
-  {"id":22,"category":"Condicionador","subcategory":"Metal Detox Conditioner","name":"Metal Detox Conditioner","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-conditioner"},
-  {"id":23,"category":"Condicionador","subcategory":"Vitamino Color Conditioner","name":"Vitamino Color Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-conditioner"},
-  {"id":24,"category":"Condicionador","subcategory":"Inforcer Conditioner","name":"Inforcer Conditioner","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-conditioner"},
-  {"id":25,"category":"Condicionador","subcategory":"NutriOil Conditioner","name":"NutriOil Conditioner","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição e maciez","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-conditioner"},
-  {"id":26,"category":"Condicionador","subcategory":"Pro Longer Conditioner","name":"Pro Longer Conditioner","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e comprimento","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-conditioner"},
-  {"id":27,"category":"Condicionador","subcategory":"Absolut Repair Molecular Conditioner","name":"Absolut Repair Molecular Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação molecular","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-conditioner"},
-  {"id":28,"category":"Condicionador","subcategory":"Blondifier Gloss Conditioner","name":"Blondifier Gloss Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-conditioner"},
-  {"id":29,"category":"Condicionador","subcategory":"Blondifier Cool Conditioner","name":"Blondifier Cool Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-conditioner"},
-  {"id":30,"category":"Condicionador","subcategory":"Curl Expression Conditioner","name":"Curl Expression Conditioner","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e hidratação","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-conditioner"},
-  {"id":31,"category":"Condicionador","subcategory":"Vitamino Color Resveratrol Conditioner","name":"Vitamino Color Resveratrol Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-resveratrol-conditioner"},
-  {"id":32,"category":"Condicionador","subcategory":"Serie Expert Absolut Repair Conditioner 200ml","name":"Serie Expert Absolut Repair Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-absolut-repair-conditioner"},
-  {"id":33,"category":"Condicionador","subcategory":"Serie Expert Metal Detox Conditioner 200ml","name":"Serie Expert Metal Detox Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção da fibra","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-metal-detox-conditioner"},
-  {"id":34,"category":"Condicionador","subcategory":"Serie Expert Pro Longer Conditioner 200ml","name":"Serie Expert Pro Longer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-pro-longer-conditioner"},
-  {"id":35,"category":"Condicionador","subcategory":"Serie Expert Inforcer Conditioner 200ml","name":"Serie Expert Inforcer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Quebra e fragilidade","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-inforcer-conditioner"},
-  {"id":36,"category":"Máscara","subcategory":"Absolut Repair Máscara","name":"Absolut Repair Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação profunda","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mascara"},
-  {"id":37,"category":"Máscara","subcategory":"Metal Detox Máscara","name":"Metal Detox Máscara","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e reparação","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mascara"},
-  {"id":38,"category":"Máscara","subcategory":"Vitamino Color Máscara","name":"Vitamino Color Máscara","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mascara"},
-  {"id":39,"category":"Máscara","subcategory":"Inforcer Máscara","name":"Inforcer Máscara","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mascara"},
-  {"id":40,"category":"Máscara","subcategory":"NutriOil Máscara","name":"NutriOil Máscara","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição intensa","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mascara"},
-  {"id":41,"category":"Máscara","subcategory":"Pro Longer Máscara","name":"Pro Longer Máscara","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mascara"},
-  {"id":42,"category":"Máscara","subcategory":"Absolut Repair Molecular Máscara","name":"Absolut Repair Molecular Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reconstrução e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-mascara"},
-  {"id":43,"category":"Máscara","subcategory":"Blondifier Gloss Máscara","name":"Blondifier Gloss Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho e tratamento de loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mascara"},
-  {"id":44,"category":"Máscara","subcategory":"Blondifier Cool Máscara","name":"Blondifier Cool Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-mascara"},
-  {"id":45,"category":"Máscara","subcategory":"Curl Expression Máscara","name":"Curl Expression Máscara","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cachos e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mascara"},
-  {"id":46,"category":"Máscara","subcategory":"Vitamino Color Mask 250ml","name":"Vitamino Color Mask 250ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mask-250ml"},
-  {"id":47,"category":"Máscara","subcategory":"Absolut Repair Mask 250ml","name":"Absolut Repair Mask 250ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mask-250ml"},
-  {"id":48,"category":"Máscara","subcategory":"Metal Detox Mask 250ml","name":"Metal Detox Mask 250ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mask-250ml"},
-  {"id":49,"category":"Máscara","subcategory":"Pro Longer Mask 250ml","name":"Pro Longer Mask 250ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mask-250ml"},
-  {"id":50,"category":"Máscara","subcategory":"Inforcer Mask 250ml","name":"Inforcer Mask 250ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mask-250ml"},
-  {"id":51,"category":"Máscara","subcategory":"NutriOil Mask 250ml","name":"NutriOil Mask 250ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mask-250ml"},
-  {"id":52,"category":"Máscara","subcategory":"Blondifier Gloss Mask 250ml","name":"Blondifier Gloss Mask 250ml","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros opacos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mask-250ml"},
-  {"id":53,"category":"Máscara","subcategory":"Curl Expression Mask","name":"Curl Expression Mask","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mask"},
-  {"id":54,"category":"Máscara","subcategory":"Absolut Repair Molecular Rinse-Off Mask","name":"Absolut Repair Molecular Rinse-Off Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Danos intensos","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-rinse-off-mask"},
-  {"id":55,"category":"Máscara","subcategory":"Metal Detox Professional Mask","name":"Metal Detox Professional Mask","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-professional-mask"},
-  {"id":56,"category":"Tratamento","subcategory":"Absolut Repair Molecular Leave-In Mask","name":"Absolut Repair Molecular Leave-In Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação intensa","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-leave-in-mask"},
-  {"id":57,"category":"Tratamento","subcategory":"Absolut Repair Molecular Serum","name":"Absolut Repair Molecular Serum","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação e proteção","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-serum"},
-  {"id":58,"category":"Tratamento","subcategory":"Metal Detox Oil","name":"Metal Detox Oil","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e brilho","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil"},
-  {"id":59,"category":"Tratamento","subcategory":"Metal Detox Pre-Treatment Spray","name":"Metal Detox Pre-Treatment Spray","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção antes da coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-pre-treatment-spray"},
-  {"id":60,"category":"Tratamento","subcategory":"Vitamino Color 10-in-1","name":"Vitamino Color 10-in-1","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor e finalização","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1"},
-  {"id":61,"category":"Tratamento","subcategory":"Absolut Repair 10-in-1","name":"Absolut Repair 10-in-1","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-10-in-1"},
-  {"id":62,"category":"Tratamento","subcategory":"Pro Longer Ends Filler","name":"Pro Longer Ends Filler","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e danificadas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-ends-filler"},
-  {"id":63,"category":"Tratamento","subcategory":"Inforcer Strengthening Blow-Dry Cream","name":"Inforcer Strengthening Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Proteção e fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
-  {"id":64,"category":"Tratamento","subcategory":"Blondifier Cool Purple Mask","name":"Blondifier Cool Purple Mask","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Neutralização de amarelo","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-purple-mask"},
-  {"id":65,"category":"Tratamento","subcategory":"Scalp Advanced Anti-Oiliness Treatment","name":"Scalp Advanced Anti-Oiliness Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Controle de oleosidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-treatment"},
-  {"id":66,"category":"Tratamento","subcategory":"Scalp Advanced Anti-Dandruff Treatment","name":"Scalp Advanced Anti-Dandruff Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-treatment"},
-  {"id":67,"category":"Tratamento","subcategory":"Scalp Advanced Anti-Discomfort Treatment","name":"Scalp Advanced Anti-Discomfort Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Sensibilidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-treatment"},
-  {"id":68,"category":"Tratamento","subcategory":"Aminexil Advanced Serum","name":"Aminexil Advanced Serum","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Fortalecimento da fibra","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-serum"},
-  {"id":69,"category":"Tratamento","subcategory":"Curl Expression 10-in-1","name":"Curl Expression 10-in-1","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e proteção","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-10-in-1"},
-  {"id":70,"category":"Tratamento","subcategory":"Curl Expression Long-Lasting Intensive Moisturizer","name":"Curl Expression Long-Lasting Intensive Moisturizer","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Hidratação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-moisturizer"},
-  {"id":71,"category":"Finalizador","subcategory":"Metal Detox Oil 100ml","name":"Metal Detox Oil 100ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Brilho e proteção","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil-100ml"},
-  {"id":72,"category":"Finalizador","subcategory":"Absolut Repair Oil","name":"Absolut Repair Oil","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Nutrição e brilho","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-oil"},
-  {"id":73,"category":"Finalizador","subcategory":"Vitamino Color 10-in-1 Spray","name":"Vitamino Color 10-in-1 Spray","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1-spray"},
-  {"id":74,"category":"Finalizador","subcategory":"Pro Longer Blow-Dry Cream","name":"Pro Longer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-blow-dry-cream"},
-  {"id":75,"category":"Finalizador","subcategory":"Absolut Repair Blow-Dry Cream","name":"Absolut Repair Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Proteção térmica e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-blow-dry-cream"},
-  {"id":76,"category":"Finalizador","subcategory":"Inforcer Blow-Dry Cream","name":"Inforcer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
-  {"id":77,"category":"Finalizador","subcategory":"Blondifier Gloss Spray","name":"Blondifier Gloss Spray","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-spray"},
-  {"id":78,"category":"Finalizador","subcategory":"Curl Expression Cream","name":"Curl Expression Cream","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição de cachos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-cream"},
-  {"id":79,"category":"Finalizador","subcategory":"Curl Expression Gelée","name":"Curl Expression Gelée","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Fixação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-gelee"},
-  {"id":80,"category":"Finalizador","subcategory":"Tecni.Art Fix Max Gel","name":"Tecni.Art Fix Max Gel","brand":"L'Oréal Professionnel","line":"Tecni.Art","indication":"Fixação forte","url":"https://lista.mercadolivre.com.br/loreal-tecni-art-fix-max-gel"},
-  {"id":81,"category":"Coloração","subcategory":"Majirel 4.0 Castanho Natural","name":"Majirel 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-4.0"},
-  {"id":82,"category":"Coloração","subcategory":"Majirel 5.0 Castanho Claro Natural","name":"Majirel 5.0 Castanho Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-5.0"},
-  {"id":83,"category":"Coloração","subcategory":"Majirel 6.0 Louro Escuro Natural","name":"Majirel 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-6.0"},
-  {"id":84,"category":"Coloração","subcategory":"Majirel 7.0 Louro Natural","name":"Majirel 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-7.0"},
-  {"id":85,"category":"Coloração","subcategory":"Majirel 8.0 Louro Claro Natural","name":"Majirel 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.0"},
-  {"id":86,"category":"Coloração","subcategory":"Majirel 8.1 Louro Claro Acinzentado","name":"Majirel 8.1 Louro Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Neutralização de reflexos quentes","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.1"},
-  {"id":87,"category":"Coloração","subcategory":"Majirel 9.1 Louro Muito Claro Acinzentado","name":"Majirel 9.1 Louro Muito Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-majirel-9.1"},
-  {"id":88,"category":"Coloração","subcategory":"Majirel 10.1 Louro Claríssimo Acinzentado","name":"Majirel 10.1 Louro Claríssimo Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros muito claros","url":"https://lista.mercadolivre.com.br/loreal-majirel-10.1"},
-  {"id":89,"category":"Coloração","subcategory":"iNOA 6.0 Louro Escuro Natural","name":"iNOA 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-6.0"},
-  {"id":90,"category":"Coloração","subcategory":"iNOA 7.0 Louro Natural","name":"iNOA 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-7.0"},
-  {"id":91,"category":"Tonalizante / Revelador","subcategory":"Dia Color 4.0 Castanho Natural","name":"Dia Color 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-4.0"},
-  {"id":92,"category":"Tonalizante / Revelador","subcategory":"Dia Color 6.0 Louro Escuro Natural","name":"Dia Color 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-6.0"},
-  {"id":93,"category":"Tonalizante / Revelador","subcategory":"Dia Color 7.0 Louro Natural","name":"Dia Color 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-7.0"},
-  {"id":94,"category":"Tonalizante / Revelador","subcategory":"Dia Color 8.0 Louro Claro Natural","name":"Dia Color 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-8.0"},
-  {"id":95,"category":"Tonalizante / Revelador","subcategory":"Dia Light 9.12 Louro Muito Claro","name":"Dia Light 9.12 Louro Muito Claro","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Tonalização e neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.12"},
-  {"id":96,"category":"Tonalizante / Revelador","subcategory":"Dia Light 9.11 Louro Muito Claro Cinza","name":"Dia Light 9.11 Louro Muito Claro Cinza","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.11"},
-  {"id":97,"category":"Tonalizante / Revelador","subcategory":"DIActivateur 6 Volumes","name":"DIActivateur 6 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização suave","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-6-volumes"},
-  {"id":98,"category":"Tonalizante / Revelador","subcategory":"DIActivateur 9 Volumes","name":"DIActivateur 9 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização padrão","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-9-volumes"},
-  {"id":99,"category":"Tonalizante / Revelador","subcategory":"DIActivateur 15 Volumes","name":"DIActivateur 15 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para maior intensidade","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-15-volumes"},
-  {"id":100,"category":"Tonalizante / Revelador","subcategory":"Oxidante L'Oréal Professionnel 20 Volumes","name":"Oxidante L'Oréal Professionnel 20 Volumes","brand":"L'Oréal Professionnel","line":"Oxidante","indication":"Coloração e cobertura","url":"https://lista.mercadolivre.com.br/loreal-professionnel-oxidante-20-volumes"}
+  {"id":1,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-300ml"},
+  {"id":2,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 500ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-500ml"},
+  {"id":3,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-shampoo"},
+  {"id":4,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-shampoo"},
+  {"id":5,"category":"Shampoo","subcategory":"Shampoo","name":"Inforcer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis e com quebra","url":"https://lista.mercadolivre.com.br/loreal-inforcer-shampoo"},
+  {"id":6,"category":"Shampoo","subcategory":"Shampoo","name":"NutriOil Shampoo 300ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos e ressecados","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-shampoo"},
+  {"id":7,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Cabelos longos e pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-shampoo"},
+  {"id":8,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Molecular Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Cabelos muito danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-shampoo"},
+  {"id":9,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Oiliness Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Oleosidade do couro cabeludo","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-shampoo"},
+  {"id":10,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Dandruff Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Caspa e descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-shampoo"},
+  {"id":11,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Discomfort Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Couro cabeludo sensível","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-shampoo"},
+  {"id":12,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Gloss Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros e cabelos descoloridos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-shampoo"},
+  {"id":13,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Cool Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-shampoo"},
+  {"id":14,"category":"Shampoo","subcategory":"Shampoo","name":"Silver Shampoo","brand":"L'Oréal Professionnel","line":"Serie Expert Silver","indication":"Neutralização de tons amarelados","url":"https://lista.mercadolivre.com.br/loreal-professionnel-silver-shampoo"},
+  {"id":15,"category":"Shampoo","subcategory":"Shampoo","name":"Curl Expression Shampoo","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados e crespos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-shampoo"},
+  {"id":16,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Soft Cleanser","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-soft-cleanser"},
+  {"id":17,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Anti-Metal Cleansing Cream","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-química","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-anti-metal-cleansing-cream"},
+  {"id":18,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Instant Resurfacing Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e maciez","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-instant-resurfacing-shampoo"},
+  {"id":19,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Renewing Shampoo","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-renewing-shampoo"},
+  {"id":20,"category":"Shampoo","subcategory":"Shampoo","name":"Aminexil Advanced Shampoo","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Queda e afinamento aparente","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-shampoo"},
+  {"id":21,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-conditioner"},
+  {"id":22,"category":"Condicionador","subcategory":"Condicionador","name":"Metal Detox Conditioner","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-conditioner"},
+  {"id":23,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-conditioner"},
+  {"id":24,"category":"Condicionador","subcategory":"Condicionador","name":"Inforcer Conditioner","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-conditioner"},
+  {"id":25,"category":"Condicionador","subcategory":"Condicionador","name":"NutriOil Conditioner","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição e maciez","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-conditioner"},
+  {"id":26,"category":"Condicionador","subcategory":"Condicionador","name":"Pro Longer Conditioner","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e comprimento","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-conditioner"},
+  {"id":27,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Molecular Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação molecular","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-conditioner"},
+  {"id":28,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Gloss Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-conditioner"},
+  {"id":29,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Cool Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-conditioner"},
+  {"id":30,"category":"Condicionador","subcategory":"Condicionador","name":"Curl Expression Conditioner","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e hidratação","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-conditioner"},
+  {"id":31,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Resveratrol Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-resveratrol-conditioner"},
+  {"id":32,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Absolut Repair Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-absolut-repair-conditioner"},
+  {"id":33,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Metal Detox Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção da fibra","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-metal-detox-conditioner"},
+  {"id":34,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Pro Longer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-pro-longer-conditioner"},
+  {"id":35,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Inforcer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Quebra e fragilidade","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-inforcer-conditioner"},
+  {"id":36,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação profunda","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mascara"},
+  {"id":37,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Máscara","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e reparação","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mascara"},
+  {"id":38,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Máscara","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mascara"},
+  {"id":39,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Máscara","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mascara"},
+  {"id":40,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Máscara","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição intensa","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mascara"},
+  {"id":41,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Máscara","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mascara"},
+  {"id":42,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reconstrução e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-mascara"},
+  {"id":43,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho e tratamento de loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mascara"},
+  {"id":44,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Cool Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-mascara"},
+  {"id":45,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Máscara","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cachos e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mascara"},
+  {"id":46,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Mask 250ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mask-250ml"},
+  {"id":47,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Mask 250ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mask-250ml"},
+  {"id":48,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Mask 250ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mask-250ml"},
+  {"id":49,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Mask 250ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mask-250ml"},
+  {"id":50,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Mask 250ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mask-250ml"},
+  {"id":51,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Mask 250ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mask-250ml"},
+  {"id":52,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Mask 250ml","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros opacos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mask-250ml"},
+  {"id":53,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Mask","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mask"},
+  {"id":54,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Rinse-Off Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Danos intensos","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-rinse-off-mask"},
+  {"id":55,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Professional Mask","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-professional-mask"},
+  {"id":56,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Leave-In Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação intensa","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-leave-in-mask"},
+  {"id":57,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Serum","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação e proteção","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-serum"},
+  {"id":58,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Oil","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e brilho","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil"},
+  {"id":59,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Pre-Treatment Spray","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção antes da coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-pre-treatment-spray"},
+  {"id":60,"category":"Tratamento","subcategory":"Tratamento","name":"Vitamino Color 10-in-1","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor e finalização","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1"},
+  {"id":61,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair 10-in-1","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-10-in-1"},
+  {"id":62,"category":"Tratamento","subcategory":"Tratamento","name":"Pro Longer Ends Filler","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e danificadas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-ends-filler"},
+  {"id":63,"category":"Tratamento","subcategory":"Tratamento","name":"Inforcer Strengthening Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Proteção e fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
+  {"id":64,"category":"Tratamento","subcategory":"Tratamento","name":"Blondifier Cool Purple Mask","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Neutralização de amarelo","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-purple-mask"},
+  {"id":65,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Oiliness Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Controle de oleosidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-treatment"},
+  {"id":66,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Dandruff Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-treatment"},
+  {"id":67,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Discomfort Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Sensibilidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-treatment"},
+  {"id":68,"category":"Tratamento","subcategory":"Tratamento","name":"Aminexil Advanced Serum","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Fortalecimento da fibra","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-serum"},
+  {"id":69,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression 10-in-1","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e proteção","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-10-in-1"},
+  {"id":70,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression Long-Lasting Intensive Moisturizer","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Hidratação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-moisturizer"},
+  {"id":71,"category":"Finalizador","subcategory":"Finalizador","name":"Metal Detox Oil 100ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Brilho e proteção","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil-100ml"},
+  {"id":72,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Oil","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Nutrição e brilho","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-oil"},
+  {"id":73,"category":"Finalizador","subcategory":"Finalizador","name":"Vitamino Color 10-in-1 Spray","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1-spray"},
+  {"id":74,"category":"Finalizador","subcategory":"Finalizador","name":"Pro Longer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-blow-dry-cream"},
+  {"id":75,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Proteção térmica e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-blow-dry-cream"},
+  {"id":76,"category":"Finalizador","subcategory":"Finalizador","name":"Inforcer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
+  {"id":77,"category":"Finalizador","subcategory":"Finalizador","name":"Blondifier Gloss Spray","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-spray"},
+  {"id":78,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Cream","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição de cachos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-cream"},
+  {"id":79,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Gelée","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Fixação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-gelee"},
+  {"id":80,"category":"Finalizador","subcategory":"Finalizador","name":"Tecni.Art Fix Max Gel","brand":"L'Oréal Professionnel","line":"Tecni.Art","indication":"Fixação forte","url":"https://lista.mercadolivre.com.br/loreal-tecni-art-fix-max-gel"},
+  {"id":81,"category":"Coloração","subcategory":"Coloração","name":"Majirel 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-4.0"},
+  {"id":82,"category":"Coloração","subcategory":"Coloração","name":"Majirel 5.0 Castanho Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-5.0"},
+  {"id":83,"category":"Coloração","subcategory":"Coloração","name":"Majirel 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-6.0"},
+  {"id":84,"category":"Coloração","subcategory":"Coloração","name":"Majirel 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-7.0"},
+  {"id":85,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.0"},
+  {"id":86,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.1 Louro Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Neutralização de reflexos quentes","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.1"},
+  {"id":87,"category":"Coloração","subcategory":"Coloração","name":"Majirel 9.1 Louro Muito Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-majirel-9.1"},
+  {"id":88,"category":"Coloração","subcategory":"Coloração","name":"Majirel 10.1 Louro Claríssimo Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros muito claros","url":"https://lista.mercadolivre.com.br/loreal-majirel-10.1"},
+  {"id":89,"category":"Coloração","subcategory":"Coloração","name":"iNOA 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-6.0"},
+  {"id":90,"category":"Coloração","subcategory":"Coloração","name":"iNOA 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-7.0"},
+  {"id":91,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-4.0"},
+  {"id":92,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-6.0"},
+  {"id":93,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-7.0"},
+  {"id":94,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-8.0"},
+  {"id":95,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.12 Louro Muito Claro","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Tonalização e neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.12"},
+  {"id":96,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.11 Louro Muito Claro Cinza","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.11"},
+  {"id":97,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 6 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização suave","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-6-volumes"},
+  {"id":98,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 9 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização padrão","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-9-volumes"},
+  {"id":99,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 15 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para maior intensidade","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-15-volumes"},
+  {"id":100,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"Oxidante L'Oréal Professionnel 20 Volumes","brand":"L'Oréal Professionnel","line":"Oxidante","indication":"Coloração e cobertura","url":"https://lista.mercadolivre.com.br/loreal-professionnel-oxidante-20-volumes"}
 ];
 
   // ---------- DADOS DE COLORAÇÃO ----------
@@ -1612,23 +1826,24 @@
   const quizSection = document.getElementById('quizSection');
   const carouselTrack = document.getElementById('carouselTrack');
   const carouselCount = document.getElementById('carouselCount');
+  const colorTrack = document.getElementById('colorTrack');
   const clearBtn = document.getElementById('clearRecommendationsBtn');
   const resultBadge = document.getElementById('resultBadge');
   const toast = document.getElementById('toast');
-  const colorGrid = document.getElementById('colorGrid');
   const colorCount = document.getElementById('colorCount');
 
   let currentQuestion = 0;
   let answers = {};
   let currentRecommendations = [];
   let toastTimeout;
+  let isListView = false;
 
-  // ---------- RENDER COLORAÇÃO ----------
+  // ---------- RENDER COLORAÇÃO (CARROSSEL) ----------
   function renderColorCards() {
     colorCount.textContent = `${colorData.length} técnicas`;
 
-    colorGrid.innerHTML = colorData.map(c => `
-      <div class="color-card" data-color-id="${c.id}">
+    colorTrack.innerHTML = colorData.map(c => `
+      <div class="color-card" data-color-id="${c.id}" role="listitem">
         <div class="color-top">
           <div class="color-swatch" style="background: ${c.swatch};"></div>
           <span class="color-tag">${c.technique}</span>
@@ -1641,7 +1856,7 @@
         <div class="color-links">
           ${c.products.map(p => `<a href="#" onclick="showToast('🔍 ${p} - Link para compra', 3000); return false;">🛒 ${p}</a>`).join('')}
         </div>
-        <button class="color-expand-btn" onclick="toggleColorDetails('${c.id}')">
+        <button class="color-expand-btn" onclick="toggleColorDetails('${c.id}')" aria-expanded="false">
           ▼ Ver tratamentos e manutenção
         </button>
         <div class="color-details" id="details-${c.id}">
@@ -1655,13 +1870,9 @@
   function toggleColorDetails(id) {
     const details = document.getElementById(`details-${id}`);
     const btn = details.closest('.color-card').querySelector('.color-expand-btn');
-    if (details.classList.contains('open')) {
-      details.classList.remove('open');
-      btn.textContent = '▼ Ver tratamentos e manutenção';
-    } else {
-      details.classList.add('open');
-      btn.textContent = '▲ Esconder tratamentos';
-    }
+    const isOpen = details.classList.toggle('open');
+    btn.textContent = isOpen ? '▲ Esconder tratamentos' : '▼ Ver tratamentos e manutenção';
+    btn.setAttribute('aria-expanded', isOpen);
   }
 
   // ---------- TOAST ----------
@@ -1693,16 +1904,16 @@
       <div class="quiz-question">
         <div class="q-number">PERGUNTA ${index + 1} de ${quizQuestions.length}</div>
         <p>${q.question}</p>
-        <div class="quiz-options">
+        <div class="quiz-options" role="radiogroup">
     `;
 
     q.options.forEach((opt, i) => {
       const selected = answers[q.id] === opt ? 'selected' : '';
       const emoji = q.emojis && q.emojis[i] ? q.emojis[i] : '';
       html += `
-        <label class="${selected}" data-value="${opt}">
+        <label class="${selected}" data-value="${opt}" role="radio" aria-checked="${!!selected}">
           <input type="radio" name="${q.id}" value="${opt}" ${selected ? 'checked' : ''}>
-          ${emoji ? `<span class="emoji">${emoji}</span>` : ''}
+          ${emoji ? `<span class="emoji" aria-hidden="true">${emoji}</span>` : ''}
           ${opt}
         </label>
       `;
@@ -1720,8 +1931,12 @@
         const radio = this.querySelector('input[type="radio"]');
         radio.checked = true;
         answers[q.id] = radio.value;
-        this.parentElement.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+        this.parentElement.querySelectorAll('label').forEach(l => {
+          l.classList.remove('selected');
+          l.setAttribute('aria-checked', 'false');
+        });
         this.classList.add('selected');
+        this.setAttribute('aria-checked', 'true');
         updateButtons();
         updateProgress();
         updateStatus();
@@ -1743,6 +1958,8 @@
       dots += `<span class="${cls}"></span>`;
     });
     quizProgress.innerHTML = dots;
+    const answered = Object.keys(answers).length;
+    quizProgress.setAttribute('aria-valuenow', answered);
   }
 
   function updateStatus() {
@@ -1841,8 +2058,21 @@
       }
     }
 
+    // Fallback melhorado: busca por linhas mais populares
     if (recommended.length === 0) {
-      recommended = products.filter(p => p.line === 'Absolut Repair' || p.line === 'Vitamino Color');
+      const fallbackLines = ['Absolut Repair', 'Vitamino Color', 'NutriOil', 'Inforcer', 'Metal Detox', 'Curl Expression'];
+      for (const line of fallbackLines) {
+        const found = products.filter(p => p.line === line);
+        if (found.length > 0) {
+          recommended = found;
+          break;
+        }
+      }
+    }
+
+    // Último fallback: pega qualquer produto
+    if (recommended.length === 0) {
+      recommended = products.slice(0, 6);
     }
 
     return recommended.slice(0, 6);
@@ -1862,7 +2092,7 @@
     resultBadge.textContent = `${currentRecommendations.length} produtos`;
 
     quizResultProducts.innerHTML = currentRecommendations.map(p => `
-      <span class="rec-card" data-product-id="${p.id}">
+      <span class="rec-card" data-product-id="${p.id}" role="listitem">
         ✨ ${p.name}
         <span class="badge-rec">${p.line}</span>
       </span>
@@ -1896,7 +2126,7 @@
     }
   }
 
-  // ---------- RENDER CARROSSEL ----------
+  // ---------- RENDER CARROSSEL DE PRODUTOS ----------
   function renderCarousel(recommended = []) {
     const recommendedIds = recommended.map(p => p.id);
 
@@ -1909,7 +2139,7 @@
     carouselTrack.innerHTML = sorted.map(p => {
       const isRecommended = recommendedIds.includes(p.id);
       return `
-        <div class="carousel-card ${isRecommended ? 'recommended' : ''}" data-product-id="${p.id}">
+        <div class="carousel-card ${isRecommended ? 'recommended' : ''}" data-product-id="${p.id}" role="listitem">
           ${isRecommended ? '<span class="rec-flag">⭐</span>' : ''}
           <span class="badge-sm ${isRecommended ? 'recommended-badge' : ''}">${isRecommended ? 'Recomendado' : p.category}</span>
           <h4>${p.name}</h4>
@@ -1968,7 +2198,7 @@
     sorted.forEach((p, index) => {
       const isRecommended = recommendedIds.includes(p.id);
       html += `
-      <div class="card ${isRecommended ? 'recommended' : ''} fade-in" data-product-id="${p.id}" style="animation-delay: ${index * 0.05}s">
+      <div class="card ${isRecommended ? 'recommended' : ''} fade-in" data-product-id="${p.id}" style="animation-delay: ${Math.min(index * 0.03, 0.3)}s">
         ${isRecommended ? '<span class="badge recommended-badge">⭐ Recomendado</span>' : `<span class="badge">${p.category}</span>`}
         <span class="card-number">#${p.id}</span>
         <h3>${p.name}</h3>
@@ -1994,6 +2224,13 @@
         );
       });
     });
+
+    // Aplicar visualização atual
+    if (isListView) {
+      grid.classList.add('view-list');
+    } else {
+      grid.classList.remove('view-list');
+    }
   }
 
   function render() {
@@ -2014,7 +2251,7 @@
     }
 
     grid.innerHTML = filtered.map((p, index) => `
-      <div class="card fade-in" data-product-id="${p.id}" style="animation-delay: ${index * 0.03}s">
+      <div class="card fade-in" data-product-id="${p.id}" style="animation-delay: ${Math.min(index * 0.02, 0.3)}s">
         <span class="badge">${p.category}</span>
         <span class="card-number">#${p.id}</span>
         <h3>${p.name}</h3>
@@ -2037,6 +2274,13 @@
         );
       });
     });
+
+    // Aplicar visualização atual
+    if (isListView) {
+      grid.classList.add('view-list');
+    } else {
+      grid.classList.remove('view-list');
+    }
   }
 
   function clearRecommendations() {
@@ -2055,25 +2299,21 @@
     btn.addEventListener('click', function() {
       document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
       this.classList.add('active');
-      const view = this.dataset.view;
-      const gridElement = document.getElementById('productGrid');
-      if (view === 'list') {
-        gridElement.style.display = 'flex';
-        gridElement.style.flexDirection = 'column';
-        gridElement.style.gap = '0.8rem';
-        document.querySelectorAll('.card').forEach(card => {
-          card.style.maxWidth = '100%';
-        });
+      isListView = this.dataset.view === 'list';
+      
+      if (isListView) {
+        grid.classList.add('view-list');
       } else {
-        gridElement.style.display = 'grid';
-        gridElement.style.gridTemplateColumns = 'repeat(auto-fill, minmax(270px, 1fr))';
-        gridElement.style.gap = '1.8rem';
-        document.querySelectorAll('.card').forEach(card => {
-          card.style.maxWidth = 'unset';
-        });
+        grid.classList.remove('view-list');
       }
     });
   });
+
+  // ---------- NAVEGAÇÃO DO CARROSSEL DE CORES ----------
+  function scrollColorCarousel(direction) {
+    const scrollAmount = 280 + 20; // largura do card + gap
+    colorTrack.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
 
   // ---------- EVENTOS ----------
   categoryFilter.addEventListener('change', () => {
@@ -2113,6 +2353,7 @@
 
   clearBtn.addEventListener('click', clearRecommendations);
 
+  // Carrossel de produtos
   document.getElementById('carouselPrev').addEventListener('click', () => {
     carouselTrack.scrollBy({ left: -240, behavior: 'smooth' });
   });
@@ -2121,11 +2362,19 @@
     carouselTrack.scrollBy({ left: 240, behavior: 'smooth' });
   });
 
-  // Keyboard navigation para o carrossel
+  // Carrossel de cores
+  document.getElementById('colorPrev').addEventListener('click', () => scrollColorCarousel(-1));
+  document.getElementById('colorNext').addEventListener('click', () => scrollColorCarousel(1));
+
+  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('.carousel-track')) {
       if (e.key === 'ArrowLeft') carouselTrack.scrollBy({ left: -240, behavior: 'smooth' });
       if (e.key === 'ArrowRight') carouselTrack.scrollBy({ left: 240, behavior: 'smooth' });
+    }
+    if (e.target.closest('.color-carousel-track')) {
+      if (e.key === 'ArrowLeft') scrollColorCarousel(-1);
+      if (e.key === 'ArrowRight') scrollColorCarousel(1);
     }
   });
 
