@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L'Oréal Professionnel · Produtos</title>
   <style>
+    /* ===== RESET E BASE ===== */
     * {
       margin: 0;
       padding: 0;
@@ -14,36 +15,51 @@
 
     body {
       background: #f5f3f0;
-      padding: 2rem 1.5rem;
+      padding: 0;
       color: #1e1e1e;
+      min-height: 100vh;
     }
 
     .container {
       max-width: 1440px;
       margin: 0 auto;
+      padding: 2rem 1.5rem;
     }
 
     /* ===== HEADER ===== */
-    header {
+    .main-header {
+      background: white;
+      border-bottom: 2px solid #d9d2cc;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .header-content {
+      max-width: 1440px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 2.5rem;
-      border-bottom: 2px solid #d9d2cc;
-      padding-bottom: 1.2rem;
+      gap: 1rem;
     }
 
-    h1 {
+    .logo {
       font-weight: 500;
       font-size: 1.9rem;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #1e1e1e;
     }
 
-    h1 span {
+    .logo span {
       background: #1e1e1e;
       color: #f5f3f0;
       padding: 0.1rem 0.7rem;
@@ -59,6 +75,170 @@
       border-radius: 40px;
       font-size: 0.8rem;
       color: #555;
+    }
+
+    /* ===== NAVEGAÇÃO ===== */
+    .main-nav {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      background: #f8f6f4;
+      padding: 0.3rem;
+      border-radius: 60px;
+    }
+
+    .main-nav button {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: #888;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .main-nav button:hover {
+      background: #ece8e2;
+      color: #555;
+    }
+
+    .main-nav button.active {
+      background: #1e1e1e;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* ===== PÁGINAS ===== */
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e1e1e;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 1000;
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== PÁGINA: HOME ===== */
+    .home-hero {
+      background: white;
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #f0ece8;
+      text-align: center;
+    }
+
+    .home-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .home-hero p {
+      color: #888;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .home-hero .cta-group {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #1e1e1e;
+      color: white;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: #3d3d3d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #555;
+      border: 1.5px solid #e0dcd8;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f0ec;
+      border-color: #bbb;
+    }
+
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #f0ece8;
+    }
+
+    .home-stats .stat {
+      text-align: center;
+    }
+
+    .home-stats .stat .number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1e1e1e;
+    }
+
+    .home-stats .stat .label {
+      font-size: 0.85rem;
+      color: #999;
     }
 
     /* ===== COLORAÇÃO SECTION ===== */
@@ -103,7 +283,6 @@
       font-weight: 600;
     }
 
-    /* Carrossel de Cores */
     .color-carousel-wrapper {
       position: relative;
       overflow: hidden;
@@ -248,16 +427,6 @@
       background: #1e1e1e;
       color: white;
       border-color: #1e1e1e;
-    }
-
-    .color-card .color-treatment {
-      font-size: 0.7rem;
-      color: #999;
-      margin-top: 0.4rem;
-      background: #f3f0ec;
-      padding: 0.2rem 0.7rem;
-      border-radius: 40px;
-      display: inline-block;
     }
 
     .color-expand-btn {
@@ -949,7 +1118,6 @@
       gap: 1.8rem;
     }
 
-    /* View List */
     .grid.view-list {
       display: flex;
       flex-direction: column;
@@ -1147,35 +1315,57 @@
       animation: fadeIn 0.6s ease;
     }
 
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
+    /* ===== PÁGINA: SOBRE ===== */
+    .about-section {
+      background: white;
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid #f0ece8;
     }
 
-    /* ===== TOAST ===== */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1e1e1e;
-      color: white;
-      padding: 0.8rem 2rem;
-      border-radius: 60px;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-      opacity: 0;
-      transition: all 0.5s ease;
-      z-index: 1000;
-      pointer-events: none;
-      max-width: 90%;
+    .about-section h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .about-section p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      max-width: 700px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #f0ece8;
+    }
+
+    .about-grid .item {
       text-align: center;
-      white-space: pre-line;
+      padding: 1.5rem;
+      background: #faf8f6;
+      border-radius: 20px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .about-grid .item .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-grid .item h4 {
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-grid .item p {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 0;
     }
 
     /* ===== RESPONSIVE ===== */
@@ -1192,10 +1382,23 @@
       .carousel-card {
         flex: 0 0 180px;
       }
+
+      .main-nav button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+      }
+
+      .home-hero {
+        padding: 2rem 1.5rem;
+      }
+
+      .home-hero h2 {
+        font-size: 1.6rem;
+      }
     }
 
     @media (max-width: 600px) {
-      body { padding: 1rem; }
+      .container { padding: 1rem; }
       
       .grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1342,6 +1545,48 @@
       .color-section {
         padding: 1rem;
       }
+
+      .main-header {
+        padding: 0.8rem 1rem;
+      }
+
+      .main-nav {
+        width: 100%;
+        justify-content: center;
+        border-radius: 40px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+
+      .logo {
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .about-section {
+        padding: 1.5rem;
+      }
+
+      .about-section h2 {
+        font-size: 1.4rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-hero .cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .home-stats {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1410,6 +1655,11 @@
       .carousel-card .carousel-indication {
         font-size: 0.55rem;
       }
+
+      .main-nav button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.65rem;
+      }
     }
 
     @media (max-width: 400px) {
@@ -1421,972 +1671,1095 @@
   </style>
 </head>
 <body>
-<div class="container">
 
   <!-- ===== TOAST ===== -->
   <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
   <!-- ===== HEADER ===== -->
-  <header role="banner">
-    <h1>🧴 L'Oréal Pro <span>100+</span></h1>
-    <div class="header-badge">✨ Encontre seu produto ideal</div>
+  <header class="main-header" role="banner">
+    <div class="header-content">
+      <a class="logo" href="#" onclick="navigateTo('home')">
+        🧴 L'Oréal Pro <span>100+</span>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Navegação principal">
+        <button class="active" data-page="home" onclick="navigateTo('home')">🏠 Home</button>
+        <button data-page="produtos" onclick="navigateTo('produtos')">📦 Produtos</button>
+        <button data-page="quiz" onclick="navigateTo('quiz')">🧐 Quiz</button>
+        <button data-page="coloracao" onclick="navigateTo('coloracao')">🎨 Coloração</button>
+        <button data-page="sobre" onclick="navigateTo('sobre')">ℹ️ Sobre</button>
+      </nav>
+      <div class="header-badge">✨ Encontre seu produto ideal</div>
+    </div>
   </header>
 
-  <!-- ===== COLORAÇÃO SECTION ===== -->
-  <section class="color-section" id="colorSection" aria-label="Técnicas de Coloração">
-    <div class="color-section-header">
-      <h2>🎨 Coloração <small>técnicas e combinações</small></h2>
-      <span class="color-badge" id="colorCount">8 técnicas</span>
-    </div>
-    <div class="color-carousel-wrapper">
-      <button class="color-nav-btn prev" id="colorPrev" aria-label="Anterior">‹</button>
-      <button class="color-nav-btn next" id="colorNext" aria-label="Próximo">›</button>
-      <div class="color-carousel-track" id="colorTrack" role="list">
-        <!-- Cards serão inseridos via JS -->
+  <div class="container">
+
+    <!-- ============================================ -->
+    <!-- ===== PÁGINA: HOME ===== -->
+    <!-- ============================================ -->
+    <div class="page active" id="page-home">
+      <section class="home-hero">
+        <h2>✨ Descubra o poder da beleza profissional</h2>
+        <p>Mais de 100 produtos L'Oréal Professionnel para todos os tipos de cabelo. Encontre o tratamento perfeito para você.</p>
+        <div class="cta-group">
+          <button class="btn-primary" onclick="navigateTo('produtos')">📦 Ver todos os produtos</button>
+          <button class="btn-secondary" onclick="navigateTo('quiz')">🧐 Fazer o quiz</button>
+          <button class="btn-secondary" onclick="navigateTo('coloracao')">🎨 Ver técnicas de coloração</button>
+        </div>
+        <div class="home-stats">
+          <div class="stat">
+            <div class="number">100+</div>
+            <div class="label">Produtos</div>
+          </div>
+          <div class="stat">
+            <div class="number">8</div>
+            <div class="label">Técnicas de Coloração</div>
+          </div>
+          <div class="stat">
+            <div class="number">7</div>
+            <div class="label">Perguntas no Quiz</div>
+          </div>
+          <div class="stat">
+            <div class="number">⭐</div>
+            <div class="label">Recomendações Personalizadas</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destaques em carrossel -->
+      <div class="carousel-section">
+        <div class="carousel-header">
+          <h3>🌟 Produtos em Destaque</h3>
+          <span style="font-size:0.75rem;color:#bbb;" id="homeCarouselCount">10 produtos</span>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-nav-btn prev" onclick="scrollCarousel('homeCarouselTrack', -1)">‹</button>
+          <button class="carousel-nav-btn next" onclick="scrollCarousel('homeCarouselTrack', 1)">›</button>
+          <div class="carousel-track" id="homeCarouselTrack" role="list"></div>
+        </div>
+      </div>
+
+      <!-- Coloração resumida -->
+      <div class="color-section">
+        <div class="color-section-header">
+          <h2>🎨 Coloração <small>técnicas e combinações</small></h2>
+          <span class="color-badge" id="homeColorCount">8 técnicas</span>
+        </div>
+        <div class="color-carousel-wrapper">
+          <button class="color-nav-btn prev" onclick="scrollColorCarousel('homeColorTrack', -1)">‹</button>
+          <button class="color-nav-btn next" onclick="scrollColorCarousel('homeColorTrack', 1)">›</button>
+          <div class="color-carousel-track" id="homeColorTrack" role="list"></div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- ===== QUIZ ===== -->
-  <section class="quiz-section" id="quizSection" aria-label="Quiz para recomendação de produtos">
-    <div class="quiz-header">
-      <h2>🧐 Quiz <small>descubra seu produto ideal</small></h2>
-      <span class="quiz-status" id="quizStatus" aria-live="polite">Pergunta 1 de 7</span>
-    </div>
+    <!-- ============================================ -->
+    <!-- ===== PÁGINA: PRODUTOS ===== -->
+    <!-- ============================================ -->
+    <div class="page" id="page-produtos">
+      <!-- Filtros -->
+      <div class="filters" role="search" aria-label="Filtros de produtos">
+        <div class="filter-group">
+          <label for="categoryFilter">Categoria</label>
+          <select id="categoryFilter" aria-label="Filtrar por categoria">
+            <option value="all">Todas</option>
+            <option value="Shampoo">Shampoo</option>
+            <option value="Condicionador">Condicionador</option>
+            <option value="Máscara">Máscara</option>
+            <option value="Tratamento">Tratamento</option>
+            <option value="Finalizador">Finalizador</option>
+            <option value="Coloração">Coloração</option>
+            <option value="Tonalizante / Revelador">Tonalizante / Revelador</option>
+          </select>
+        </div>
 
-    <div class="quiz-progress" id="quizProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="7"></div>
+        <div class="filter-group">
+          <label for="lineFilter">Linha</label>
+          <select id="lineFilter" aria-label="Filtrar por linha">
+            <option value="all">Todas</option>
+          </select>
+        </div>
 
-    <div class="quiz-question-container" id="quizContainer" role="form">
-      <!-- Pergunta atual via JS -->
-    </div>
-
-    <div class="quiz-nav">
-      <button class="btn-quiz-secondary" id="quizResetBtn" aria-label="Reiniciar quiz">↺ Recomeçar</button>
-      <button class="btn-quiz" id="quizPrevBtn" disabled aria-label="Pergunta anterior">← Anterior</button>
-      <button class="btn-quiz" id="quizNextBtn" aria-label="Próxima pergunta">Próxima →</button>
-      <button class="btn-quiz-success" id="quizSubmitBtn" style="display:none;" aria-label="Ver recomendações">🎯 Ver Recomendações</button>
-      <span class="quiz-counter" id="quizCounter" aria-live="polite">1 / 7</span>
-    </div>
-
-    <div class="quiz-result" id="quizResult" role="region" aria-label="Resultados da recomendação">
-      <div class="result-header">
-        <h3>✨ Produtos recomendados para você</h3>
-        <span class="result-badge" id="resultBadge">6 produtos</span>
+        <span class="stats" id="statsCount" aria-live="polite">0 produtos</span>
+        <button class="clear-recommendations hidden" id="clearRecommendationsBtn" aria-label="Limpar recomendações">✕ Limpar recomendações</button>
       </div>
-      <p class="result-desc" id="quizResultDesc">Com base nas suas respostas, selecionamos os melhores produtos para o seu cabelo:</p>
-      <div class="recommended-products" id="quizResultProducts" role="list"></div>
-    </div>
-  </section>
 
-  <!-- ===== FILTROS ===== -->
-  <div class="filters" role="search" aria-label="Filtros de produtos">
-    <div class="filter-group">
-      <label for="categoryFilter">Categoria</label>
-      <select id="categoryFilter" aria-label="Filtrar por categoria">
-        <option value="all">Todas</option>
-        <option value="Shampoo">Shampoo</option>
-        <option value="Condicionador">Condicionador</option>
-        <option value="Máscara">Máscara</option>
-        <option value="Tratamento">Tratamento</option>
-        <option value="Finalizador">Finalizador</option>
-        <option value="Coloração">Coloração</option>
-        <option value="Tonalizante / Revelador">Tonalizante / Revelador</option>
-      </select>
-    </div>
+      <!-- Carrossel de Produtos -->
+      <div class="carousel-section">
+        <div class="carousel-header">
+          <h3>📦 Todos os produtos <span class="carousel-hint">(arraste para o lado)</span></h3>
+          <span style="font-size:0.75rem;color:#bbb;" id="produtosCarouselCount">100 produtos</span>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-nav-btn prev" onclick="scrollCarousel('produtosCarouselTrack', -1)">‹</button>
+          <button class="carousel-nav-btn next" onclick="scrollCarousel('produtosCarouselTrack', 1)">›</button>
+          <div class="carousel-track" id="produtosCarouselTrack" role="list"></div>
+        </div>
+      </div>
 
-    <div class="filter-group">
-      <label for="lineFilter">Linha</label>
-      <select id="lineFilter" aria-label="Filtrar por linha">
-        <option value="all">Todas</option>
-      </select>
+      <!-- Grade de Produtos -->
+      <div class="grid-header">
+        <h3>📋 Lista de Produtos</h3>
+        <div class="view-toggle" role="group" aria-label="Alternar visualização">
+          <button class="active" data-view="grid" onclick="setView('grid')">📐 Grade</button>
+          <button data-view="list" onclick="setView('list')">📄 Lista</button>
+        </div>
+      </div>
+      <div class="grid" id="productGrid" role="list"></div>
     </div>
 
-    <span class="stats" id="statsCount" aria-live="polite">0 produtos</span>
-    <button class="clear-recommendations hidden" id="clearRecommendationsBtn" aria-label="Limpar recomendações">✕ Limpar recomendações</button>
+    <!-- ============================================ -->
+    <!-- ===== PÁGINA: QUIZ ===== -->
+    <!-- ============================================ -->
+    <div class="page" id="page-quiz">
+      <div class="quiz-section" id="quizSection">
+        <div class="quiz-header">
+          <h2>🧐 Quiz <small>descubra seu produto ideal</small></h2>
+          <span class="quiz-status" id="quizStatus" aria-live="polite">Pergunta 1 de 7</span>
+        </div>
+
+        <div class="quiz-progress" id="quizProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="7"></div>
+
+        <div class="quiz-question-container" id="quizContainer" role="form">
+          <!-- Pergunta atual via JS -->
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-quiz-secondary" id="quizResetBtn" onclick="resetQuiz()">↺ Recomeçar</button>
+          <button class="btn-quiz" id="quizPrevBtn" disabled onclick="prevQuestion()">← Anterior</button>
+          <button class="btn-quiz" id="quizNextBtn" onclick="nextQuestion()">Próxima →</button>
+          <button class="btn-quiz-success" id="quizSubmitBtn" style="display:none;" onclick="submitQuiz()">🎯 Ver Recomendações</button>
+          <span class="quiz-counter" id="quizCounter" aria-live="polite">1 / 7</span>
+        </div>
+
+        <div class="quiz-result" id="quizResult" role="region" aria-label="Resultados da recomendação">
+          <div class="result-header">
+            <h3>✨ Produtos recomendados para você</h3>
+            <span class="result-badge" id="resultBadge">6 produtos</span>
+          </div>
+          <p class="result-desc" id="quizResultDesc">Com base nas suas respostas, selecionamos os melhores produtos para o seu cabelo:</p>
+          <div class="recommended-products" id="quizResultProducts" role="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== PÁGINA: COLORAÇÃO ===== -->
+    <!-- ============================================ -->
+    <div class="page" id="page-coloracao">
+      <div class="color-section">
+        <div class="color-section-header">
+          <h2>🎨 Coloração <small>técnicas e combinações</small></h2>
+          <span class="color-badge" id="coloracaoColorCount">8 técnicas</span>
+        </div>
+        <div class="color-carousel-wrapper">
+          <button class="color-nav-btn prev" onclick="scrollColorCarousel('coloracaoColorTrack', -1)">‹</button>
+          <button class="color-nav-btn next" onclick="scrollColorCarousel('coloracaoColorTrack', 1)">›</button>
+          <div class="color-carousel-track" id="coloracaoColorTrack" role="list"></div>
+        </div>
+      </div>
+
+      <!-- Informações adicionais sobre coloração -->
+      <div style="background:white; border-radius:28px; padding:2rem; border:1px solid #f0ece8; margin-top:1.5rem;">
+        <h3 style="font-weight:500; margin-bottom:1rem;">💡 Dicas de Coloração</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:1.5rem;">
+          <div style="background:#faf8f6; border-radius:16px; padding:1.2rem;">
+            <h4 style="font-weight:500; margin-bottom:0.3rem;">🎯 Escolha o tom certo</h4>
+            <p style="color:#888; font-size:0.85rem;">Considere seu tom de pele e cor natural para escolher a coloração ideal.</p>
+          </div>
+          <div style="background:#faf8f6; border-radius:16px; padding:1.2rem;">
+            <h4 style="font-weight:500; margin-bottom:0.3rem;">🧴 Manutenção da cor</h4>
+            <p style="color:#888; font-size:0.85rem;">Use produtos específicos para cabelos coloridos e evite lavar com água muito quente.</p>
+          </div>
+          <div style="background:#faf8f6; border-radius:16px; padding:1.2rem;">
+            <h4 style="font-weight:500; margin-bottom:0.3rem;">🔄 Retoque regular</h4>
+            <p style="color:#888; font-size:0.85rem;">O retoque a cada 4-6 semanas mantém a cor bonita e uniforme.</p>
+          </div>
+          <div style="background:#faf8f6; border-radius:16px; padding:1.2rem;">
+            <h4 style="font-weight:500; margin-bottom:0.3rem;">💆 Hidratação pós-coloração</h4>
+            <p style="color:#888; font-size:0.85rem;">Máscaras e tratamentos hidratantes ajudam a manter a saúde dos fios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== PÁGINA: SOBRE ===== -->
+    <!-- ============================================ -->
+    <div class="page" id="page-sobre">
+      <div class="about-section">
+        <h2>ℹ️ Sobre a L'Oréal Professionnel</h2>
+        <p>
+          A L'Oréal Professionnel é a marca de referência no mundo da beleza profissional há mais de 100 anos. 
+          Com uma vasta gama de produtos de alta qualidade, oferecemos soluções inovadoras para todos os tipos de cabelo.
+        </p>
+        <p>
+          Nossa missão é proporcionar a você os melhores produtos e tratamentos, combinando ciência, tecnologia e expertise 
+          para realçar a beleza única de cada pessoa.
+        </p>
+
+        <div class="about-grid">
+          <div class="item">
+            <div class="icon">🔬</div>
+            <h4>Ciência e Inovação</h4>
+            <p>Pesquisa constante para produtos eficazes</p>
+          </div>
+          <div class="item">
+            <div class="icon">🌱</div>
+            <h4>Compromisso Sustentável</h4>
+            <p>Produtos responsáveis com o meio ambiente</p>
+          </div>
+          <div class="item">
+            <div class="icon">💆</div>
+            <h4>Expertise Profissional</h4>
+            <p>Desenvolvido por especialistas em cabelos</p>
+          </div>
+          <div class="item">
+            <div class="icon">⭐</div>
+            <h4>Qualidade Premium</h4>
+            <p>Padrões elevados em todos os produtos</p>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; padding-top:2rem; border-top:1px solid #f0ece8; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+          <button class="btn-primary" onclick="navigateTo('produtos')">📦 Ver produtos</button>
+          <button class="btn-secondary" onclick="navigateTo('quiz')">🧐 Fazer o quiz</button>
+          <button class="btn-secondary" onclick="navigateTo('coloracao')">🎨 Ver coloração</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- ===== CARROSSEL DE PRODUTOS ===== -->
-  <section class="carousel-section" aria-label="Carrossel de produtos">
-    <div class="carousel-header">
-      <h3>📦 Todos os produtos <span class="carousel-hint">(arraste para o lado)</span></h3>
-      <span style="font-size:0.75rem;color:#bbb;" id="carouselCount" aria-live="polite">100 produtos</span>
-    </div>
-    <div class="carousel-wrapper">
-      <button class="carousel-nav-btn prev" id="carouselPrev" aria-label="Anterior">‹</button>
-      <button class="carousel-nav-btn next" id="carouselNext" aria-label="Próximo">›</button>
-      <div class="carousel-track" id="carouselTrack" role="list"></div>
-    </div>
-  </section>
+  <script>
+    // ============================================
+    // DADOS
+    // ============================================
 
-  <!-- ===== GRADE ===== -->
-  <div class="grid-header">
-    <h3>📋 Lista de Produtos</h3>
-    <div class="view-toggle" role="group" aria-label="Alternar visualização">
-      <button class="active" data-view="grid" aria-label="Visualização em grade">📐 Grade</button>
-      <button data-view="list" aria-label="Visualização em lista">📄 Lista</button>
-    </div>
-  </div>
-  <div class="grid" id="productGrid" role="list"></div>
-</div>
+    const products = [
+      {"id":1,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-300ml"},
+      {"id":2,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 500ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-500ml"},
+      {"id":3,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-shampoo"},
+      {"id":4,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-shampoo"},
+      {"id":5,"category":"Shampoo","subcategory":"Shampoo","name":"Inforcer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis e com quebra","url":"https://lista.mercadolivre.com.br/loreal-inforcer-shampoo"},
+      {"id":6,"category":"Shampoo","subcategory":"Shampoo","name":"NutriOil Shampoo 300ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos e ressecados","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-shampoo"},
+      {"id":7,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Cabelos longos e pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-shampoo"},
+      {"id":8,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Molecular Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Cabelos muito danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-shampoo"},
+      {"id":9,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Oiliness Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Oleosidade do couro cabeludo","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-shampoo"},
+      {"id":10,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Dandruff Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Caspa e descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-shampoo"},
+      {"id":11,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Discomfort Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Couro cabeludo sensível","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-shampoo"},
+      {"id":12,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Gloss Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros e cabelos descoloridos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-shampoo"},
+      {"id":13,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Cool Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-shampoo"},
+      {"id":14,"category":"Shampoo","subcategory":"Shampoo","name":"Silver Shampoo","brand":"L'Oréal Professionnel","line":"Serie Expert Silver","indication":"Neutralização de tons amarelados","url":"https://lista.mercadolivre.com.br/loreal-professionnel-silver-shampoo"},
+      {"id":15,"category":"Shampoo","subcategory":"Shampoo","name":"Curl Expression Shampoo","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados e crespos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-shampoo"},
+      {"id":16,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Soft Cleanser","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-soft-cleanser"},
+      {"id":17,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Anti-Metal Cleansing Cream","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-química","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-anti-metal-cleansing-cream"},
+      {"id":18,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Instant Resurfacing Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e maciez","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-instant-resurfacing-shampoo"},
+      {"id":19,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Renewing Shampoo","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-renewing-shampoo"},
+      {"id":20,"category":"Shampoo","subcategory":"Shampoo","name":"Aminexil Advanced Shampoo","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Queda e afinamento aparente","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-shampoo"},
+      {"id":21,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-conditioner"},
+      {"id":22,"category":"Condicionador","subcategory":"Condicionador","name":"Metal Detox Conditioner","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-conditioner"},
+      {"id":23,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-conditioner"},
+      {"id":24,"category":"Condicionador","subcategory":"Condicionador","name":"Inforcer Conditioner","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-conditioner"},
+      {"id":25,"category":"Condicionador","subcategory":"Condicionador","name":"NutriOil Conditioner","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição e maciez","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-conditioner"},
+      {"id":26,"category":"Condicionador","subcategory":"Condicionador","name":"Pro Longer Conditioner","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e comprimento","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-conditioner"},
+      {"id":27,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Molecular Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação molecular","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-conditioner"},
+      {"id":28,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Gloss Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-conditioner"},
+      {"id":29,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Cool Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-conditioner"},
+      {"id":30,"category":"Condicionador","subcategory":"Condicionador","name":"Curl Expression Conditioner","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e hidratação","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-conditioner"},
+      {"id":31,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Resveratrol Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-resveratrol-conditioner"},
+      {"id":32,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Absolut Repair Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-absolut-repair-conditioner"},
+      {"id":33,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Metal Detox Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção da fibra","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-metal-detox-conditioner"},
+      {"id":34,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Pro Longer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-pro-longer-conditioner"},
+      {"id":35,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Inforcer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Quebra e fragilidade","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-inforcer-conditioner"},
+      {"id":36,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação profunda","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mascara"},
+      {"id":37,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Máscara","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e reparação","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mascara"},
+      {"id":38,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Máscara","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mascara"},
+      {"id":39,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Máscara","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mascara"},
+      {"id":40,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Máscara","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição intensa","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mascara"},
+      {"id":41,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Máscara","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mascara"},
+      {"id":42,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reconstrução e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-mascara"},
+      {"id":43,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho e tratamento de loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mascara"},
+      {"id":44,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Cool Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-mascara"},
+      {"id":45,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Máscara","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cachos e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mascara"},
+      {"id":46,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Mask 250ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mask-250ml"},
+      {"id":47,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Mask 250ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mask-250ml"},
+      {"id":48,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Mask 250ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mask-250ml"},
+      {"id":49,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Mask 250ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mask-250ml"},
+      {"id":50,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Mask 250ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mask-250ml"},
+      {"id":51,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Mask 250ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mask-250ml"},
+      {"id":52,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Mask 250ml","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros opacos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mask-250ml"},
+      {"id":53,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Mask","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mask"},
+      {"id":54,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Rinse-Off Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Danos intensos","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-rinse-off-mask"},
+      {"id":55,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Professional Mask","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-professional-mask"},
+      {"id":56,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Leave-In Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação intensa","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-leave-in-mask"},
+      {"id":57,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Serum","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação e proteção","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-serum"},
+      {"id":58,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Oil","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e brilho","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil"},
+      {"id":59,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Pre-Treatment Spray","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção antes da coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-pre-treatment-spray"},
+      {"id":60,"category":"Tratamento","subcategory":"Tratamento","name":"Vitamino Color 10-in-1","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor e finalização","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1"},
+      {"id":61,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair 10-in-1","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-10-in-1"},
+      {"id":62,"category":"Tratamento","subcategory":"Tratamento","name":"Pro Longer Ends Filler","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e danificadas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-ends-filler"},
+      {"id":63,"category":"Tratamento","subcategory":"Tratamento","name":"Inforcer Strengthening Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Proteção e fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
+      {"id":64,"category":"Tratamento","subcategory":"Tratamento","name":"Blondifier Cool Purple Mask","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Neutralização de amarelo","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-purple-mask"},
+      {"id":65,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Oiliness Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Controle de oleosidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-treatment"},
+      {"id":66,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Dandruff Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-treatment"},
+      {"id":67,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Discomfort Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Sensibilidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-treatment"},
+      {"id":68,"category":"Tratamento","subcategory":"Tratamento","name":"Aminexil Advanced Serum","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Fortalecimento da fibra","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-serum"},
+      {"id":69,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression 10-in-1","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e proteção","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-10-in-1"},
+      {"id":70,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression Long-Lasting Intensive Moisturizer","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Hidratação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-moisturizer"},
+      {"id":71,"category":"Finalizador","subcategory":"Finalizador","name":"Metal Detox Oil 100ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Brilho e proteção","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil-100ml"},
+      {"id":72,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Oil","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Nutrição e brilho","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-oil"},
+      {"id":73,"category":"Finalizador","subcategory":"Finalizador","name":"Vitamino Color 10-in-1 Spray","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1-spray"},
+      {"id":74,"category":"Finalizador","subcategory":"Finalizador","name":"Pro Longer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-blow-dry-cream"},
+      {"id":75,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Proteção térmica e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-blow-dry-cream"},
+      {"id":76,"category":"Finalizador","subcategory":"Finalizador","name":"Inforcer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
+      {"id":77,"category":"Finalizador","subcategory":"Finalizador","name":"Blondifier Gloss Spray","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-spray"},
+      {"id":78,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Cream","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição de cachos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-cream"},
+      {"id":79,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Gelée","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Fixação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-gelee"},
+      {"id":80,"category":"Finalizador","subcategory":"Finalizador","name":"Tecni.Art Fix Max Gel","brand":"L'Oréal Professionnel","line":"Tecni.Art","indication":"Fixação forte","url":"https://lista.mercadolivre.com.br/loreal-tecni-art-fix-max-gel"},
+      {"id":81,"category":"Coloração","subcategory":"Coloração","name":"Majirel 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-4.0"},
+      {"id":82,"category":"Coloração","subcategory":"Coloração","name":"Majirel 5.0 Castanho Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-5.0"},
+      {"id":83,"category":"Coloração","subcategory":"Coloração","name":"Majirel 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-6.0"},
+      {"id":84,"category":"Coloração","subcategory":"Coloração","name":"Majirel 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-7.0"},
+      {"id":85,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.0"},
+      {"id":86,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.1 Louro Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Neutralização de reflexos quentes","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.1"},
+      {"id":87,"category":"Coloração","subcategory":"Coloração","name":"Majirel 9.1 Louro Muito Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-majirel-9.1"},
+      {"id":88,"category":"Coloração","subcategory":"Coloração","name":"Majirel 10.1 Louro Claríssimo Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros muito claros","url":"https://lista.mercadolivre.com.br/loreal-majirel-10.1"},
+      {"id":89,"category":"Coloração","subcategory":"Coloração","name":"iNOA 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-6.0"},
+      {"id":90,"category":"Coloração","subcategory":"Coloração","name":"iNOA 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-7.0"},
+      {"id":91,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-4.0"},
+      {"id":92,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-6.0"},
+      {"id":93,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-7.0"},
+      {"id":94,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-8.0"},
+      {"id":95,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.12 Louro Muito Claro","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Tonalização e neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.12"},
+      {"id":96,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.11 Louro Muito Claro Cinza","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.11"},
+      {"id":97,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 6 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização suave","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-6-volumes"},
+      {"id":98,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 9 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização padrão","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-9-volumes"},
+      {"id":99,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 15 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para maior intensidade","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-15-volumes"},
+      {"id":100,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"Oxidante L'Oréal Professionnel 20 Volumes","brand":"L'Oréal Professionnel","line":"Oxidante","indication":"Coloração e cobertura","url":"https://lista.mercadolivre.com.br/loreal-professionnel-oxidante-20-volumes"}
+    ];
 
-<script>
-  // ---------- DADOS (100 produtos) ----------
-  const products = [
-  {"id":1,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-300ml"},
-  {"id":2,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Shampoo 500ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-shampoo-500ml"},
-  {"id":3,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-shampoo"},
-  {"id":4,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-shampoo"},
-  {"id":5,"category":"Shampoo","subcategory":"Shampoo","name":"Inforcer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis e com quebra","url":"https://lista.mercadolivre.com.br/loreal-inforcer-shampoo"},
-  {"id":6,"category":"Shampoo","subcategory":"Shampoo","name":"NutriOil Shampoo 300ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos e ressecados","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-shampoo"},
-  {"id":7,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Shampoo 300ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Cabelos longos e pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-shampoo"},
-  {"id":8,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Molecular Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Cabelos muito danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-shampoo"},
-  {"id":9,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Oiliness Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Oleosidade do couro cabeludo","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-shampoo"},
-  {"id":10,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Dandruff Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Caspa e descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-shampoo"},
-  {"id":11,"category":"Shampoo","subcategory":"Shampoo","name":"Scalp Advanced Anti-Discomfort Shampoo","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Couro cabeludo sensível","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-shampoo"},
-  {"id":12,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Gloss Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros e cabelos descoloridos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-shampoo"},
-  {"id":13,"category":"Shampoo","subcategory":"Shampoo","name":"Blondifier Cool Shampoo","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-shampoo"},
-  {"id":14,"category":"Shampoo","subcategory":"Shampoo","name":"Silver Shampoo","brand":"L'Oréal Professionnel","line":"Serie Expert Silver","indication":"Neutralização de tons amarelados","url":"https://lista.mercadolivre.com.br/loreal-professionnel-silver-shampoo"},
-  {"id":15,"category":"Shampoo","subcategory":"Shampoo","name":"Curl Expression Shampoo","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados e crespos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-shampoo"},
-  {"id":16,"category":"Shampoo","subcategory":"Shampoo","name":"Vitamino Color Soft Cleanser","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-soft-cleanser"},
-  {"id":17,"category":"Shampoo","subcategory":"Shampoo","name":"Metal Detox Anti-Metal Cleansing Cream","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-química","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-anti-metal-cleansing-cream"},
-  {"id":18,"category":"Shampoo","subcategory":"Shampoo","name":"Absolut Repair Instant Resurfacing Shampoo","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e maciez","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-instant-resurfacing-shampoo"},
-  {"id":19,"category":"Shampoo","subcategory":"Shampoo","name":"Pro Longer Renewing Shampoo","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-renewing-shampoo"},
-  {"id":20,"category":"Shampoo","subcategory":"Shampoo","name":"Aminexil Advanced Shampoo","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Queda e afinamento aparente","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-shampoo"},
-  {"id":21,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-conditioner"},
-  {"id":22,"category":"Condicionador","subcategory":"Condicionador","name":"Metal Detox Conditioner","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos coloridos e tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-conditioner"},
-  {"id":23,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-conditioner"},
-  {"id":24,"category":"Condicionador","subcategory":"Condicionador","name":"Inforcer Conditioner","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-conditioner"},
-  {"id":25,"category":"Condicionador","subcategory":"Condicionador","name":"NutriOil Conditioner","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição e maciez","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-conditioner"},
-  {"id":26,"category":"Condicionador","subcategory":"Condicionador","name":"Pro Longer Conditioner","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e comprimento","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-conditioner"},
-  {"id":27,"category":"Condicionador","subcategory":"Condicionador","name":"Absolut Repair Molecular Conditioner","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação molecular","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-conditioner"},
-  {"id":28,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Gloss Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-conditioner"},
-  {"id":29,"category":"Condicionador","subcategory":"Condicionador","name":"Blondifier Cool Conditioner","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-conditioner"},
-  {"id":30,"category":"Condicionador","subcategory":"Condicionador","name":"Curl Expression Conditioner","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e hidratação","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-conditioner"},
-  {"id":31,"category":"Condicionador","subcategory":"Condicionador","name":"Vitamino Color Resveratrol Conditioner","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-resveratrol-conditioner"},
-  {"id":32,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Absolut Repair Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-absolut-repair-conditioner"},
-  {"id":33,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Metal Detox Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção da fibra","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-metal-detox-conditioner"},
-  {"id":34,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Pro Longer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-pro-longer-conditioner"},
-  {"id":35,"category":"Condicionador","subcategory":"Condicionador","name":"Serie Expert Inforcer Conditioner 200ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Quebra e fragilidade","url":"https://lista.mercadolivre.com.br/loreal-serie-expert-inforcer-conditioner"},
-  {"id":36,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação profunda","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mascara"},
-  {"id":37,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Máscara","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e reparação","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mascara"},
-  {"id":38,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Máscara","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mascara"},
-  {"id":39,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Máscara","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mascara"},
-  {"id":40,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Máscara","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Nutrição intensa","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mascara"},
-  {"id":41,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Máscara","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Comprimento e pontas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mascara"},
-  {"id":42,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Máscara","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reconstrução e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-mascara"},
-  {"id":43,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho e tratamento de loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mascara"},
-  {"id":44,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Cool Máscara","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-mascara"},
-  {"id":45,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Máscara","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cachos e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mascara"},
-  {"id":46,"category":"Máscara","subcategory":"Máscara","name":"Vitamino Color Mask 250ml","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Cabelos coloridos","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-mask-250ml"},
-  {"id":47,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Mask 250ml","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Cabelos danificados","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-mask-250ml"},
-  {"id":48,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Mask 250ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Cabelos quimicamente tratados","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-mask-250ml"},
-  {"id":49,"category":"Máscara","subcategory":"Máscara","name":"Pro Longer Mask 250ml","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-mask-250ml"},
-  {"id":50,"category":"Máscara","subcategory":"Máscara","name":"Inforcer Mask 250ml","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Cabelos frágeis","url":"https://lista.mercadolivre.com.br/loreal-inforcer-mask-250ml"},
-  {"id":51,"category":"Máscara","subcategory":"Máscara","name":"NutriOil Mask 250ml","brand":"L'Oréal Professionnel","line":"NutriOil","indication":"Cabelos secos","url":"https://lista.mercadolivre.com.br/loreal-nutri-oil-mask-250ml"},
-  {"id":52,"category":"Máscara","subcategory":"Máscara","name":"Blondifier Gloss Mask 250ml","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Loiros opacos","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-mask-250ml"},
-  {"id":53,"category":"Máscara","subcategory":"Máscara","name":"Curl Expression Mask","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Cabelos cacheados","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-mask"},
-  {"id":54,"category":"Máscara","subcategory":"Máscara","name":"Absolut Repair Molecular Rinse-Off Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Danos intensos","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-rinse-off-mask"},
-  {"id":55,"category":"Máscara","subcategory":"Máscara","name":"Metal Detox Professional Mask","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção pós-coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-professional-mask"},
-  {"id":56,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Leave-In Mask","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação intensa","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-leave-in-mask"},
-  {"id":57,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair Molecular Serum","brand":"L'Oréal Professionnel","line":"Absolut Repair Molecular","indication":"Reparação e proteção","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-molecular-serum"},
-  {"id":58,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Oil","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção e brilho","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil"},
-  {"id":59,"category":"Tratamento","subcategory":"Tratamento","name":"Metal Detox Pre-Treatment Spray","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Proteção antes da coloração","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-pre-treatment-spray"},
-  {"id":60,"category":"Tratamento","subcategory":"Tratamento","name":"Vitamino Color 10-in-1","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor e finalização","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1"},
-  {"id":61,"category":"Tratamento","subcategory":"Tratamento","name":"Absolut Repair 10-in-1","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Reparação e proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-10-in-1"},
-  {"id":62,"category":"Tratamento","subcategory":"Tratamento","name":"Pro Longer Ends Filler","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Pontas finas e danificadas","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-ends-filler"},
-  {"id":63,"category":"Tratamento","subcategory":"Tratamento","name":"Inforcer Strengthening Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Proteção e fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
-  {"id":64,"category":"Tratamento","subcategory":"Tratamento","name":"Blondifier Cool Purple Mask","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Neutralização de amarelo","url":"https://lista.mercadolivre.com.br/loreal-blondifier-cool-purple-mask"},
-  {"id":65,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Oiliness Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Controle de oleosidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-oiliness-treatment"},
-  {"id":66,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Dandruff Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Descamação","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-dandruff-treatment"},
-  {"id":67,"category":"Tratamento","subcategory":"Tratamento","name":"Scalp Advanced Anti-Discomfort Treatment","brand":"L'Oréal Professionnel","line":"Scalp Advanced","indication":"Sensibilidade","url":"https://lista.mercadolivre.com.br/loreal-scalp-advanced-anti-discomfort-treatment"},
-  {"id":68,"category":"Tratamento","subcategory":"Tratamento","name":"Aminexil Advanced Serum","brand":"L'Oréal Professionnel","line":"Aminexil Advanced","indication":"Fortalecimento da fibra","url":"https://lista.mercadolivre.com.br/loreal-aminexil-advanced-serum"},
-  {"id":69,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression 10-in-1","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição e proteção","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-10-in-1"},
-  {"id":70,"category":"Tratamento","subcategory":"Tratamento","name":"Curl Expression Long-Lasting Intensive Moisturizer","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Hidratação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-moisturizer"},
-  {"id":71,"category":"Finalizador","subcategory":"Finalizador","name":"Metal Detox Oil 100ml","brand":"L'Oréal Professionnel","line":"Metal Detox","indication":"Brilho e proteção","url":"https://lista.mercadolivre.com.br/loreal-metal-detox-oil-100ml"},
-  {"id":72,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Oil","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Nutrição e brilho","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-oil"},
-  {"id":73,"category":"Finalizador","subcategory":"Finalizador","name":"Vitamino Color 10-in-1 Spray","brand":"L'Oréal Professionnel","line":"Vitamino Color","indication":"Proteção da cor","url":"https://lista.mercadolivre.com.br/loreal-vitamino-color-10-in-1-spray"},
-  {"id":74,"category":"Finalizador","subcategory":"Finalizador","name":"Pro Longer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Pro Longer","indication":"Proteção térmica","url":"https://lista.mercadolivre.com.br/loreal-pro-longer-blow-dry-cream"},
-  {"id":75,"category":"Finalizador","subcategory":"Finalizador","name":"Absolut Repair Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Absolut Repair","indication":"Proteção térmica e reparação","url":"https://lista.mercadolivre.com.br/loreal-absolut-repair-blow-dry-cream"},
-  {"id":76,"category":"Finalizador","subcategory":"Finalizador","name":"Inforcer Blow-Dry Cream","brand":"L'Oréal Professionnel","line":"Inforcer","indication":"Fortalecimento","url":"https://lista.mercadolivre.com.br/loreal-inforcer-blow-dry-cream"},
-  {"id":77,"category":"Finalizador","subcategory":"Finalizador","name":"Blondifier Gloss Spray","brand":"L'Oréal Professionnel","line":"Blondifier","indication":"Brilho para loiros","url":"https://lista.mercadolivre.com.br/loreal-blondifier-gloss-spray"},
-  {"id":78,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Cream","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Definição de cachos","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-cream"},
-  {"id":79,"category":"Finalizador","subcategory":"Finalizador","name":"Curl Expression Gelée","brand":"L'Oréal Professionnel","line":"Curl Expression","indication":"Fixação e definição","url":"https://lista.mercadolivre.com.br/loreal-curl-expression-gelee"},
-  {"id":80,"category":"Finalizador","subcategory":"Finalizador","name":"Tecni.Art Fix Max Gel","brand":"L'Oréal Professionnel","line":"Tecni.Art","indication":"Fixação forte","url":"https://lista.mercadolivre.com.br/loreal-tecni-art-fix-max-gel"},
-  {"id":81,"category":"Coloração","subcategory":"Coloração","name":"Majirel 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-4.0"},
-  {"id":82,"category":"Coloração","subcategory":"Coloração","name":"Majirel 5.0 Castanho Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-5.0"},
-  {"id":83,"category":"Coloração","subcategory":"Coloração","name":"Majirel 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-6.0"},
-  {"id":84,"category":"Coloração","subcategory":"Coloração","name":"Majirel 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-7.0"},
-  {"id":85,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Coloração permanente","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.0"},
-  {"id":86,"category":"Coloração","subcategory":"Coloração","name":"Majirel 8.1 Louro Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Neutralização de reflexos quentes","url":"https://lista.mercadolivre.com.br/loreal-majirel-8.1"},
-  {"id":87,"category":"Coloração","subcategory":"Coloração","name":"Majirel 9.1 Louro Muito Claro Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros frios","url":"https://lista.mercadolivre.com.br/loreal-majirel-9.1"},
-  {"id":88,"category":"Coloração","subcategory":"Coloração","name":"Majirel 10.1 Louro Claríssimo Acinzentado","brand":"L'Oréal Professionnel","line":"Majirel","indication":"Loiros muito claros","url":"https://lista.mercadolivre.com.br/loreal-majirel-10.1"},
-  {"id":89,"category":"Coloração","subcategory":"Coloração","name":"iNOA 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-6.0"},
-  {"id":90,"category":"Coloração","subcategory":"Coloração","name":"iNOA 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"iNOA","indication":"Coloração sem amônia","url":"https://lista.mercadolivre.com.br/loreal-inoa-7.0"},
-  {"id":91,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 4.0 Castanho Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-4.0"},
-  {"id":92,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 6.0 Louro Escuro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-6.0"},
-  {"id":93,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 7.0 Louro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-7.0"},
-  {"id":94,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Color 8.0 Louro Claro Natural","brand":"L'Oréal Professionnel","line":"Dia Color","indication":"Tonalização","url":"https://lista.mercadolivre.com.br/loreal-dia-color-8.0"},
-  {"id":95,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.12 Louro Muito Claro","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Tonalização e neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.12"},
-  {"id":96,"category":"Tonalizante / Revelador","subcategory":"Tonalizante","name":"Dia Light 9.11 Louro Muito Claro Cinza","brand":"L'Oréal Professionnel","line":"Dia Light","indication":"Neutralização","url":"https://lista.mercadolivre.com.br/loreal-dia-light-9.11"},
-  {"id":97,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 6 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização suave","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-6-volumes"},
-  {"id":98,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 9 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para tonalização padrão","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-9-volumes"},
-  {"id":99,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"DIActivateur 15 Volumes","brand":"L'Oréal Professionnel","line":"DIActivateur","indication":"Revelador para maior intensidade","url":"https://lista.mercadolivre.com.br/loreal-diactivateur-15-volumes"},
-  {"id":100,"category":"Tonalizante / Revelador","subcategory":"Revelador","name":"Oxidante L'Oréal Professionnel 20 Volumes","brand":"L'Oréal Professionnel","line":"Oxidante","indication":"Coloração e cobertura","url":"https://lista.mercadolivre.com.br/loreal-professionnel-oxidante-20-volumes"}
-];
+    const colorData = [
+      { id: 'c1', name: 'Louro Platinado', technique: 'Descoloração + Tonalização', swatch: '#e8e0d8', numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'], products: ['Blondifier Gloss Shampoo', 'Blondifier Gloss Mask', 'Silver Shampoo', 'Metal Detox Pre-Treatment'], treatment: 'Manutenção com Silver Shampoo 1x por semana + Máscara Hidratante', maintenance: 'Tonalização a cada 15-20 dias para manter o tom' },
+      { id: 'c2', name: 'Castanho Escuro Natural', technique: 'Coloração Permanente', swatch: '#3d2b1f', numbers: ['4.0', '4.1', 'iNOA 4.0'], products: ['Majirel 4.0', 'iNOA 4.0', 'Vitamino Color Shampoo', 'Vitamino Color Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara semanal', maintenance: 'Retoque a cada 4-6 semanas' },
+      { id: 'c3', name: 'Louro Mel', technique: 'Coloração + Reflexos', swatch: '#c4a882', numbers: ['7.0', '7.1', '8.0', 'Dia Color 7.0'], products: ['Majirel 7.0', 'Dia Color 7.0', 'NutriOil Shampoo', 'NutriOil Mask'], treatment: 'Hidratação intensa pós-coloração + Óleo reparador', maintenance: 'Retoque a cada 4 semanas + Hidratação semanal' },
+      { id: 'c4', name: 'Ruivo Intenso', technique: 'Coloração + Reflexos Cobre', swatch: '#b85a2a', numbers: ['6.4', '7.4', 'Majirel 6.4', 'Dia Color 6.4'], products: ['Majirel 6.4', 'Vitamino Color Shampoo', 'Absolut Repair Molecular Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara de reparação', maintenance: 'Retoque a cada 3-4 semanas + Proteção UV' },
+      { id: 'c5', name: 'Louro Claro Acinzentado', technique: 'Descoloração + Matizador', swatch: '#d4cec8', numbers: ['8.1', '9.1', 'Dia Light 9.11', 'Silver Shampoo'], products: ['Blondifier Cool Shampoo', 'Blondifier Cool Mask', 'Silver Shampoo', 'Metal Detox'], treatment: 'Shampoo matizador 2x por semana + Máscara hidratante', maintenance: 'Tonalização a cada 15-20 dias' },
+      { id: 'c6', name: 'Preto Intenso', technique: 'Coloração Permanente', swatch: '#1a1a1a', numbers: ['2.0', '1.0', 'iNOA 2.0', 'Majirel 2.0'], products: ['Majirel 2.0', 'iNOA 2.0', 'Inforcer Shampoo', 'Inforcer Mask'], treatment: 'Shampoo fortalecedor + Máscara de reparação', maintenance: 'Retoque a cada 4-6 semanas' },
+      { id: 'c7', name: 'Balayage Loiro', technique: 'Balayage + Tonalização', swatch: '#d4c4a8', numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'], products: ['Blondifier Gloss Shampoo', 'Metal Detox Oil', 'Absolut Repair Molecular Serum'], treatment: 'Hidratação profunda + Óleo finalizador', maintenance: 'Tonalização a cada 4-6 semanas' },
+      { id: 'c8', name: 'Castanho Médio Dourado', technique: 'Coloração + Reflexos Dourados', swatch: '#8b7355', numbers: ['5.0', '5.3', '6.0', 'Dia Color 5.0'], products: ['Majirel 5.0', 'Dia Color 5.0', 'Vitamino Color Shampoo', 'NutriOil Mask'], treatment: 'Shampoo para cabelos coloridos + Máscara de nutrição', maintenance: 'Retoque a cada 4 semanas + Hidratação semanal' }
+    ];
 
-  // ---------- DADOS DE COLORAÇÃO ----------
-  const colorData = [
-    {
-      id: 'c1',
-      name: 'Louro Platinado',
-      technique: 'Descoloração + Tonalização',
-      swatch: '#e8e0d8',
-      numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'],
-      products: ['Blondifier Gloss Shampoo', 'Blondifier Gloss Mask', 'Silver Shampoo', 'Metal Detox Pre-Treatment'],
-      treatment: 'Manutenção com Silver Shampoo 1x por semana + Máscara Hidratante',
-      maintenance: 'Tonalização a cada 15-20 dias para manter o tom'
-    },
-    {
-      id: 'c2',
-      name: 'Castanho Escuro Natural',
-      technique: 'Coloração Permanente',
-      swatch: '#3d2b1f',
-      numbers: ['4.0', '4.1', 'iNOA 4.0'],
-      products: ['Majirel 4.0', 'iNOA 4.0', 'Vitamino Color Shampoo', 'Vitamino Color Mask'],
-      treatment: 'Shampoo para cabelos coloridos + Máscara semanal',
-      maintenance: 'Retoque a cada 4-6 semanas'
-    },
-    {
-      id: 'c3',
-      name: 'Louro Mel',
-      technique: 'Coloração + Reflexos',
-      swatch: '#c4a882',
-      numbers: ['7.0', '7.1', '8.0', 'Dia Color 7.0'],
-      products: ['Majirel 7.0', 'Dia Color 7.0', 'NutriOil Shampoo', 'NutriOil Mask'],
-      treatment: 'Hidratação intensa pós-coloração + Óleo reparador',
-      maintenance: 'Retoque a cada 4 semanas + Hidratação semanal'
-    },
-    {
-      id: 'c4',
-      name: 'Ruivo Intenso',
-      technique: 'Coloração + Reflexos Cobre',
-      swatch: '#b85a2a',
-      numbers: ['6.4', '7.4', 'Majirel 6.4', 'Dia Color 6.4'],
-      products: ['Majirel 6.4', 'Vitamino Color Shampoo', 'Absolut Repair Molecular Mask'],
-      treatment: 'Shampoo para cabelos coloridos + Máscara de reparação',
-      maintenance: 'Retoque a cada 3-4 semanas + Proteção UV'
-    },
-    {
-      id: 'c5',
-      name: 'Louro Claro Acinzentado',
-      technique: 'Descoloração + Matizador',
-      swatch: '#d4cec8',
-      numbers: ['8.1', '9.1', 'Dia Light 9.11', 'Silver Shampoo'],
-      products: ['Blondifier Cool Shampoo', 'Blondifier Cool Mask', 'Silver Shampoo', 'Metal Detox'],
-      treatment: 'Shampoo matizador 2x por semana + Máscara hidratante',
-      maintenance: 'Tonalização a cada 15-20 dias'
-    },
-    {
-      id: 'c6',
-      name: 'Preto Intenso',
-      technique: 'Coloração Permanente',
-      swatch: '#1a1a1a',
-      numbers: ['2.0', '1.0', 'iNOA 2.0', 'Majirel 2.0'],
-      products: ['Majirel 2.0', 'iNOA 2.0', 'Inforcer Shampoo', 'Inforcer Mask'],
-      treatment: 'Shampoo fortalecedor + Máscara de reparação',
-      maintenance: 'Retoque a cada 4-6 semanas'
-    },
-    {
-      id: 'c7',
-      name: 'Balayage Loiro',
-      technique: 'Balayage + Tonalização',
-      swatch: '#d4c4a8',
-      numbers: ['9.1', '10.1', 'Dia Light 9.12', 'Dia Light 9.11'],
-      products: ['Blondifier Gloss Shampoo', 'Metal Detox Oil', 'Absolut Repair Molecular Serum'],
-      treatment: 'Hidratação profunda + Óleo finalizador',
-      maintenance: 'Tonalização a cada 4-6 semanas'
-    },
-    {
-      id: 'c8',
-      name: 'Castanho Médio Dourado',
-      technique: 'Coloração + Reflexos Dourados',
-      swatch: '#8b7355',
-      numbers: ['5.0', '5.3', '6.0', 'Dia Color 5.0'],
-      products: ['Majirel 5.0', 'Dia Color 5.0', 'Vitamino Color Shampoo', 'NutriOil Mask'],
-      treatment: 'Shampoo para cabelos coloridos + Máscara de nutrição',
-      maintenance: 'Retoque a cada 4 semanas + Hidratação semanal'
+    const quizQuestions = [
+      { id: 'q1', question: 'Qual é o seu tipo de cabelo?', options: ['Liso', 'Ondulado', 'Cacheado', 'Crespo'], emojis: ['➖', '〰️', '🌀', '🌿'], mapping: { 'Liso': ['Absolut Repair', 'Vitamino Color', 'Metal Detox', 'Pro Longer'], 'Ondulado': ['Curl Expression', 'NutriOil', 'Absolut Repair', 'Vitamino Color'], 'Cacheado': ['Curl Expression', 'NutriOil', 'Absolut Repair Molecular'], 'Crespo': ['Curl Expression', 'NutriOil', 'Absolut Repair Molecular'] } },
+      { id: 'q2', question: 'Qual é a principal necessidade do seu cabelo?', options: ['Hidratação', 'Nutrição', 'Reparação', 'Proteção da cor', 'Fortalecimento', 'Controle de oleosidade'], emojis: ['💧', '🥑', '🔧', '🎨', '💪', '🧼'], mapping: { 'Hidratação': ['Curl Expression', 'NutriOil', 'Vitamino Color'], 'Nutrição': ['NutriOil', 'Absolut Repair', 'Curl Expression'], 'Reparação': ['Absolut Repair', 'Absolut Repair Molecular', 'Metal Detox'], 'Proteção da cor': ['Vitamino Color', 'Metal Detox', 'Blondifier'], 'Fortalecimento': ['Inforcer', 'Aminexil Advanced', 'Pro Longer'], 'Controle de oleosidade': ['Scalp Advanced'] } },
+      { id: 'q3', question: 'Seu cabelo é colorido ou quimicamente tratado?', options: ['Sim, tenho coloração', 'Não, é natural'], emojis: ['🎨', '🌱'], mapping: { 'Sim, tenho coloração': ['Vitamino Color', 'Metal Detox', 'Blondifier', 'Majirel', 'iNOA', 'Dia Color', 'Dia Light'], 'Não, é natural': ['Absolut Repair', 'NutriOil', 'Inforcer', 'Pro Longer', 'Curl Expression', 'Scalp Advanced'] } },
+      { id: 'q4', question: 'Como está a saúde do seu cabelo?', options: ['Saudável', 'Ressecado', 'Danificado com pontas duplas', 'Muito danificado', 'Com queda aparente'], emojis: ['💚', '🏜️', '✂️', '🔥', '⚠️'], mapping: { 'Saudável': ['Vitamino Color', 'Curl Expression', 'NutriOil'], 'Ressecado': ['NutriOil', 'Absolut Repair', 'Curl Expression'], 'Danificado com pontas duplas': ['Absolut Repair', 'Pro Longer', 'Absolut Repair Molecular'], 'Muito danificado': ['Absolut Repair Molecular', 'Metal Detox', 'Absolut Repair'], 'Com queda aparente': ['Aminexil Advanced', 'Inforcer'] } },
+      { id: 'q5', question: 'Você tem alguma sensibilidade no couro cabeludo?', options: ['Sensibilidade/coceira', 'Oleosidade excessiva', 'Caspa', 'Nenhuma'], emojis: ['😣', '💦', '❄️', '✅'], mapping: { 'Sensibilidade/coceira': ['Scalp Advanced'], 'Oleosidade excessiva': ['Scalp Advanced'], 'Caspa': ['Scalp Advanced'], 'Nenhuma': ['Absolut Repair', 'Vitamino Color', 'NutriOil', 'Inforcer', 'Pro Longer', 'Curl Expression', 'Metal Detox', 'Blondifier'] } },
+      { id: 'q6', question: 'Qual é a sua intenção principal?', options: ['Cuidado diário', 'Tratamento intensivo', 'Finalização e estilo', 'Coloração'], emojis: ['🧴', '💆', '💇', '🎨'], mapping: { 'Cuidado diário': ['Shampoo', 'Condicionador'], 'Tratamento intensivo': ['Máscara', 'Tratamento'], 'Finalização e estilo': ['Finalizador'], 'Coloração': ['Coloração', 'Tonalizante / Revelador'] } },
+      { id: 'q7', question: 'Com que frequência você usa produtos capilares?', options: ['Diariamente', '2 a 3x por semana', 'Semanalmente', 'Eventualmente'], emojis: ['📅', '📆', '📅', '⏳'], mapping: { 'Diariamente': ['Shampoo', 'Condicionador', 'Finalizador'], '2 a 3x por semana': ['Shampoo', 'Condicionador', 'Máscara', 'Tratamento'], 'Semanalmente': ['Máscara', 'Tratamento', 'Coloração'], 'Eventualmente': ['Tratamento', 'Coloração', 'Tonalizante / Revelador'] } }
+    ];
+
+    // ============================================
+    // ESTADO GLOBAL
+    // ============================================
+
+    let currentPage = 'home';
+    let currentQuestion = 0;
+    let answers = {};
+    let currentRecommendations = [];
+    let isListView = false;
+    let toastTimeout;
+
+    // ============================================
+    // TOAST
+    // ============================================
+
+    function showToast(message, duration = 3000) {
+      const toast = document.getElementById('toast');
+      clearTimeout(toastTimeout);
+      toast.textContent = message;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), duration);
     }
-  ];
 
-  // ---------- QUIZ ----------
-  const quizQuestions = [
-    {
-      id: 'q1',
-      question: 'Qual é o seu tipo de cabelo?',
-      options: ['Liso', 'Ondulado', 'Cacheado', 'Crespo'],
-      emojis: ['➖', '〰️', '🌀', '🌿'],
-      mapping: {
-        'Liso': ['Absolut Repair', 'Vitamino Color', 'Metal Detox', 'Pro Longer'],
-        'Ondulado': ['Curl Expression', 'NutriOil', 'Absolut Repair', 'Vitamino Color'],
-        'Cacheado': ['Curl Expression', 'NutriOil', 'Absolut Repair Molecular'],
-        'Crespo': ['Curl Expression', 'NutriOil', 'Absolut Repair Molecular']
+    // ============================================
+    // NAVEGAÇÃO
+    // ============================================
+
+    function navigateTo(page) {
+      // Esconder todas as páginas
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+      // Mostrar a página alvo
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) {
+        targetPage.classList.add('active');
       }
-    },
-    {
-      id: 'q2',
-      question: 'Qual é a principal necessidade do seu cabelo?',
-      options: ['Hidratação', 'Nutrição', 'Reparação', 'Proteção da cor', 'Fortalecimento', 'Controle de oleosidade'],
-      emojis: ['💧', '🥑', '🔧', '🎨', '💪', '🧼'],
-      mapping: {
-        'Hidratação': ['Curl Expression', 'NutriOil', 'Vitamino Color'],
-        'Nutrição': ['NutriOil', 'Absolut Repair', 'Curl Expression'],
-        'Reparação': ['Absolut Repair', 'Absolut Repair Molecular', 'Metal Detox'],
-        'Proteção da cor': ['Vitamino Color', 'Metal Detox', 'Blondifier'],
-        'Fortalecimento': ['Inforcer', 'Aminexil Advanced', 'Pro Longer'],
-        'Controle de oleosidade': ['Scalp Advanced']
-      }
-    },
-    {
-      id: 'q3',
-      question: 'Seu cabelo é colorido ou quimicamente tratado?',
-      options: ['Sim, tenho coloração', 'Não, é natural'],
-      emojis: ['🎨', '🌱'],
-      mapping: {
-        'Sim, tenho coloração': ['Vitamino Color', 'Metal Detox', 'Blondifier', 'Majirel', 'iNOA', 'Dia Color', 'Dia Light'],
-        'Não, é natural': ['Absolut Repair', 'NutriOil', 'Inforcer', 'Pro Longer', 'Curl Expression', 'Scalp Advanced']
-      }
-    },
-    {
-      id: 'q4',
-      question: 'Como está a saúde do seu cabelo?',
-      options: ['Saudável', 'Ressecado', 'Danificado com pontas duplas', 'Muito danificado', 'Com queda aparente'],
-      emojis: ['💚', '🏜️', '✂️', '🔥', '⚠️'],
-      mapping: {
-        'Saudável': ['Vitamino Color', 'Curl Expression', 'NutriOil'],
-        'Ressecado': ['NutriOil', 'Absolut Repair', 'Curl Expression'],
-        'Danificado com pontas duplas': ['Absolut Repair', 'Pro Longer', 'Absolut Repair Molecular'],
-        'Muito danificado': ['Absolut Repair Molecular', 'Metal Detox', 'Absolut Repair'],
-        'Com queda aparente': ['Aminexil Advanced', 'Inforcer']
-      }
-    },
-    {
-      id: 'q5',
-      question: 'Você tem alguma sensibilidade no couro cabeludo?',
-      options: ['Sensibilidade/coceira', 'Oleosidade excessiva', 'Caspa', 'Nenhuma'],
-      emojis: ['😣', '💦', '❄️', '✅'],
-      mapping: {
-        'Sensibilidade/coceira': ['Scalp Advanced'],
-        'Oleosidade excessiva': ['Scalp Advanced'],
-        'Caspa': ['Scalp Advanced'],
-        'Nenhuma': ['Absolut Repair', 'Vitamino Color', 'NutriOil', 'Inforcer', 'Pro Longer', 'Curl Expression', 'Metal Detox', 'Blondifier']
-      }
-    },
-    {
-      id: 'q6',
-      question: 'Qual é a sua intenção principal?',
-      options: ['Cuidado diário', 'Tratamento intensivo', 'Finalização e estilo', 'Coloração'],
-      emojis: ['🧴', '💆', '💇', '🎨'],
-      mapping: {
-        'Cuidado diário': ['Shampoo', 'Condicionador'],
-        'Tratamento intensivo': ['Máscara', 'Tratamento'],
-        'Finalização e estilo': ['Finalizador'],
-        'Coloração': ['Coloração', 'Tonalizante / Revelador']
-      }
-    },
-    {
-      id: 'q7',
-      question: 'Com que frequência você usa produtos capilares?',
-      options: ['Diariamente', '2 a 3x por semana', 'Semanalmente', 'Eventualmente'],
-      emojis: ['📅', '📆', '📅', '⏳'],
-      mapping: {
-        'Diariamente': ['Shampoo', 'Condicionador', 'Finalizador'],
-        '2 a 3x por semana': ['Shampoo', 'Condicionador', 'Máscara', 'Tratamento'],
-        'Semanalmente': ['Máscara', 'Tratamento', 'Coloração'],
-        'Eventualmente': ['Tratamento', 'Coloração', 'Tonalizante / Revelador']
-      }
-    }
-  ];
 
-  // ---------- REFERÊNCIAS DOM ----------
-  const grid = document.getElementById('productGrid');
-  const categoryFilter = document.getElementById('categoryFilter');
-  const lineFilter = document.getElementById('lineFilter');
-  const statsSpan = document.getElementById('statsCount');
-  const quizContainer = document.getElementById('quizContainer');
-  const quizProgress = document.getElementById('quizProgress');
-  const quizResult = document.getElementById('quizResult');
-  const quizResultDesc = document.getElementById('quizResultDesc');
-  const quizResultProducts = document.getElementById('quizResultProducts');
-  const quizPrevBtn = document.getElementById('quizPrevBtn');
-  const quizNextBtn = document.getElementById('quizNextBtn');
-  const quizSubmitBtn = document.getElementById('quizSubmitBtn');
-  const quizResetBtn = document.getElementById('quizResetBtn');
-  const quizCounter = document.getElementById('quizCounter');
-  const quizStatus = document.getElementById('quizStatus');
-  const quizSection = document.getElementById('quizSection');
-  const carouselTrack = document.getElementById('carouselTrack');
-  const carouselCount = document.getElementById('carouselCount');
-  const colorTrack = document.getElementById('colorTrack');
-  const clearBtn = document.getElementById('clearRecommendationsBtn');
-  const resultBadge = document.getElementById('resultBadge');
-  const toast = document.getElementById('toast');
-  const colorCount = document.getElementById('colorCount');
-
-  let currentQuestion = 0;
-  let answers = {};
-  let currentRecommendations = [];
-  let toastTimeout;
-  let isListView = false;
-
-  // ---------- RENDER COLORAÇÃO (CARROSSEL) ----------
-  function renderColorCards() {
-    colorCount.textContent = `${colorData.length} técnicas`;
-
-    colorTrack.innerHTML = colorData.map(c => `
-      <div class="color-card" data-color-id="${c.id}" role="listitem">
-        <div class="color-top">
-          <div class="color-swatch" style="background: ${c.swatch};"></div>
-          <span class="color-tag">${c.technique}</span>
-        </div>
-        <h4>${c.name}</h4>
-        <div class="color-technique">${c.technique}</div>
-        <div class="color-numbers">
-          ${c.numbers.map(n => `<span>${n}</span>`).join('')}
-        </div>
-        <div class="color-links">
-          ${c.products.map(p => `<a href="#" onclick="showToast('🔍 ${p} - Link para compra', 3000); return false;">🛒 ${p}</a>`).join('')}
-        </div>
-        <button class="color-expand-btn" onclick="toggleColorDetails('${c.id}')" aria-expanded="false">
-          ▼ Ver tratamentos e manutenção
-        </button>
-        <div class="color-details" id="details-${c.id}">
-          <div class="detail-item"><strong>💆 Tratamento:</strong> ${c.treatment}</div>
-          <div class="detail-item"><strong>🔄 Manutenção:</strong> ${c.maintenance}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function toggleColorDetails(id) {
-    const details = document.getElementById(`details-${id}`);
-    const btn = details.closest('.color-card').querySelector('.color-expand-btn');
-    const isOpen = details.classList.toggle('open');
-    btn.textContent = isOpen ? '▲ Esconder tratamentos' : '▼ Ver tratamentos e manutenção';
-    btn.setAttribute('aria-expanded', isOpen);
-  }
-
-  // ---------- TOAST ----------
-  function showToast(message, duration = 3000) {
-    clearTimeout(toastTimeout);
-    toast.textContent = message;
-    toast.classList.add('show');
-    toastTimeout = setTimeout(() => toast.classList.remove('show'), duration);
-  }
-
-  // ---------- PREENCHER LINHAS ----------
-  function populateLines() {
-    const lines = [...new Set(products.map(p => p.line))].sort((a,b) => a.localeCompare(b));
-    lineFilter.innerHTML = '<option value="all">Todas</option>';
-    lines.forEach(line => {
-      const opt = document.createElement('option');
-      opt.value = line;
-      opt.textContent = line;
-      lineFilter.appendChild(opt);
-    });
-  }
-  populateLines();
-
-  // ---------- RENDERIZAR QUIZ ----------
-  function renderQuizQuestion(index) {
-    const q = quizQuestions[index];
-
-    let html = `
-      <div class="quiz-question">
-        <div class="q-number">PERGUNTA ${index + 1} de ${quizQuestions.length}</div>
-        <p>${q.question}</p>
-        <div class="quiz-options" role="radiogroup">
-    `;
-
-    q.options.forEach((opt, i) => {
-      const selected = answers[q.id] === opt ? 'selected' : '';
-      const emoji = q.emojis && q.emojis[i] ? q.emojis[i] : '';
-      html += `
-        <label class="${selected}" data-value="${opt}" role="radio" aria-checked="${!!selected}">
-          <input type="radio" name="${q.id}" value="${opt}" ${selected ? 'checked' : ''}>
-          ${emoji ? `<span class="emoji" aria-hidden="true">${emoji}</span>` : ''}
-          ${opt}
-        </label>
-      `;
-    });
-
-    html += `
-        </div>
-      </div>
-    `;
-
-    quizContainer.innerHTML = html;
-
-    document.querySelectorAll('.quiz-options label').forEach(label => {
-      label.addEventListener('click', function() {
-        const radio = this.querySelector('input[type="radio"]');
-        radio.checked = true;
-        answers[q.id] = radio.value;
-        this.parentElement.querySelectorAll('label').forEach(l => {
-          l.classList.remove('selected');
-          l.setAttribute('aria-checked', 'false');
-        });
-        this.classList.add('selected');
-        this.setAttribute('aria-checked', 'true');
-        updateButtons();
-        updateProgress();
-        updateStatus();
+      // Atualizar navegação
+      document.querySelectorAll('.main-nav button').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.page === page) {
+          btn.classList.add('active');
+        }
       });
-    });
 
-    updateProgress();
-    updateButtons();
-    updateStatus();
-    quizCounter.textContent = `${index + 1} / ${quizQuestions.length}`;
-  }
+      currentPage = page;
 
-  function updateProgress() {
-    let dots = '';
-    quizQuestions.forEach((q, i) => {
-      let cls = 'dot';
-      if (i === currentQuestion) cls += ' active';
-      else if (answers[q.id]) cls += ' done';
-      dots += `<span class="${cls}"></span>`;
-    });
-    quizProgress.innerHTML = dots;
-    const answered = Object.keys(answers).length;
-    quizProgress.setAttribute('aria-valuenow', answered);
-  }
+      // Renderizar conteúdo específico da página
+      if (page === 'home') {
+        renderHomeCarousel();
+        renderHomeColors();
+      } else if (page === 'produtos') {
+        renderProdutosCarousel();
+        renderProdutosGrid();
+      } else if (page === 'quiz') {
+        renderQuizQuestion(currentQuestion);
+      } else if (page === 'coloracao') {
+        renderColoracaoColors();
+      }
 
-  function updateStatus() {
-    const answered = Object.keys(answers).length;
-    if (answered === quizQuestions.length) {
-      quizStatus.textContent = '✅ Todas respondidas!';
-      quizStatus.className = 'quiz-status done';
-      quizSection.classList.add('completed');
-    } else {
-      quizStatus.textContent = `Pergunta ${currentQuestion + 1} de ${quizQuestions.length}`;
-      quizStatus.className = 'quiz-status';
-      quizSection.classList.remove('completed');
+      // Scroll para o topo
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }
 
-  function updateButtons() {
-    const q = quizQuestions[currentQuestion];
-    const hasAnswer = !!answers[q.id];
+    // ============================================
+    // CARROSSEL DE CORES (genérico)
+    // ============================================
 
-    quizPrevBtn.disabled = currentQuestion === 0;
+    function renderColorCarousel(containerId, colors) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
 
-    if (currentQuestion === quizQuestions.length - 1) {
-      quizNextBtn.style.display = 'none';
-      quizSubmitBtn.style.display = 'inline-flex';
-      quizSubmitBtn.disabled = !hasAnswer;
-    } else {
-      quizNextBtn.style.display = 'inline-flex';
-      quizSubmitBtn.style.display = 'none';
-      quizNextBtn.disabled = !hasAnswer;
+      container.innerHTML = colors.map(c => `
+        <div class="color-card" data-color-id="${c.id}" role="listitem">
+          <div class="color-top">
+            <div class="color-swatch" style="background: ${c.swatch};"></div>
+            <span class="color-tag">${c.technique}</span>
+          </div>
+          <h4>${c.name}</h4>
+          <div class="color-technique">${c.technique}</div>
+          <div class="color-numbers">
+            ${c.numbers.map(n => `<span>${n}</span>`).join('')}
+          </div>
+          <div class="color-links">
+            ${c.products.map(p => `<a href="#" onclick="showToast('🔍 ${p} - Link para compra', 3000); return false;">🛒 ${p}</a>`).join('')}
+          </div>
+          <button class="color-expand-btn" onclick="toggleColorDetails('${c.id}')" aria-expanded="false">
+            ▼ Ver tratamentos e manutenção
+          </button>
+          <div class="color-details" id="details-${c.id}">
+            <div class="detail-item"><strong>💆 Tratamento:</strong> ${c.treatment}</div>
+            <div class="detail-item"><strong>🔄 Manutenção:</strong> ${c.maintenance}</div>
+          </div>
+        </div>
+      `).join('');
     }
-  }
 
-  function goToQuestion(index) {
-    currentQuestion = index;
-    renderQuizQuestion(currentQuestion);
-  }
-
-  function nextQuestion() {
-    if (currentQuestion < quizQuestions.length - 1) {
-      goToQuestion(currentQuestion + 1);
+    function toggleColorDetails(id) {
+      const details = document.getElementById(`details-${id}`);
+      if (!details) return;
+      const btn = details.closest('.color-card')?.querySelector('.color-expand-btn');
+      const isOpen = details.classList.toggle('open');
+      if (btn) {
+        btn.textContent = isOpen ? '▲ Esconder tratamentos' : '▼ Ver tratamentos e manutenção';
+        btn.setAttribute('aria-expanded', isOpen);
+      }
     }
-  }
 
-  function prevQuestion() {
-    if (currentQuestion > 0) {
-      goToQuestion(currentQuestion - 1);
+    function scrollColorCarousel(trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const cardWidth = 280 + 20;
+      track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
     }
-  }
 
-  // ---------- LÓGICA DO QUIZ ----------
-  function getRecommendedProducts() {
-    const lineScores = {};
-    const categoryScores = {};
+    function renderHomeColors() {
+      renderColorCarousel('homeColorTrack', colorData);
+      document.getElementById('homeColorCount').textContent = `${colorData.length} técnicas`;
+    }
 
-    quizQuestions.forEach(q => {
-      const answer = answers[q.id];
-      if (!answer) return;
-      const mapping = q.mapping[answer];
-      if (mapping) {
-        mapping.forEach(item => {
-          if (products.some(p => p.line === item)) {
-            lineScores[item] = (lineScores[item] || 0) + 1;
-          }
-          if (products.some(p => p.category === item)) {
-            categoryScores[item] = (categoryScores[item] || 0) + 1;
+    function renderColoracaoColors() {
+      renderColorCarousel('coloracaoColorTrack', colorData);
+      document.getElementById('coloracaoColorCount').textContent = `${colorData.length} técnicas`;
+    }
+
+    // ============================================
+    // CARROSSEL DE PRODUTOS (genérico)
+    // ============================================
+
+    function renderProductCarousel(containerId, productsList, recommended = []) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const recommendedIds = recommended.map(p => p.id);
+
+      const sorted = [...productsList].sort((a, b) => {
+        const aRec = recommendedIds.includes(a.id) ? 0 : 1;
+        const bRec = recommendedIds.includes(b.id) ? 0 : 1;
+        return aRec - bRec;
+      });
+
+      container.innerHTML = sorted.map(p => {
+        const isRecommended = recommendedIds.includes(p.id);
+        return `
+          <div class="carousel-card ${isRecommended ? 'recommended' : ''}" data-product-id="${p.id}" role="listitem">
+            ${isRecommended ? '<span class="rec-flag">⭐</span>' : ''}
+            <span class="badge-sm ${isRecommended ? 'recommended-badge' : ''}">${isRecommended ? 'Recomendado' : p.category}</span>
+            <h4>${p.name}</h4>
+            <div class="carousel-line">${p.line}</div>
+            <span class="carousel-indication">${p.indication}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Eventos de clique nos cards
+      container.querySelectorAll('.carousel-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const productId = parseInt(this.dataset.productId);
+          const product = products.find(p => p.id === productId);
+          if (product) {
+            showToast(`🔍 ${product.name}`, 2000);
+            // Se estiver na página de produtos, destaca o card
+            if (currentPage === 'produtos') {
+              scrollToProduct(productId);
+            }
           }
         });
+      });
+    }
+
+    function scrollCarousel(trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const cardWidth = 220 + 16;
+      track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
+
+    function renderHomeCarousel() {
+      const featured = products.slice(0, 10);
+      renderProductCarousel('homeCarouselTrack', featured);
+      document.getElementById('homeCarouselCount').textContent = `${featured.length} produtos`;
+    }
+
+    function renderProdutosCarousel() {
+      renderProductCarousel('produtosCarouselTrack', products, currentRecommendations);
+      document.getElementById('produtosCarouselCount').textContent = `${products.length} produtos`;
+    }
+
+    // ============================================
+    // GRADE DE PRODUTOS
+    // ============================================
+
+    function getFilteredProducts() {
+      const cat = document.getElementById('categoryFilter')?.value || 'all';
+      const line = document.getElementById('lineFilter')?.value || 'all';
+
+      return products.filter(p => {
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchLine = line === 'all' || p.line === line;
+        return matchCat && matchLine;
+      });
+    }
+
+    function renderProdutosGrid() {
+      const grid = document.getElementById('productGrid');
+      const filtered = getFilteredProducts();
+
+      document.getElementById('statsCount').textContent = `${filtered.length} produto${filtered.length !== 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-message">✨ Nenhum produto encontrado com esses filtros.</div>`;
+        return;
       }
-    });
 
-    const sortedLines = Object.entries(lineScores)
-      .sort((a, b) => b[1] - a[1])
-      .map(entry => entry[0]);
+      const recommendedIds = currentRecommendations.map(p => p.id);
+      const recommendedItems = filtered.filter(p => recommendedIds.includes(p.id));
+      const otherItems = filtered.filter(p => !recommendedIds.includes(p.id));
+      const sorted = [...recommendedItems, ...otherItems];
 
-    const sortedCategories = Object.entries(categoryScores)
-      .sort((a, b) => b[1] - a[1])
-      .map(entry => entry[0]);
+      let html = '';
 
-    let recommended = [];
+      if (recommendedItems.length > 0) {
+        html += `
+          <div class="recommended-section-title fade-in">
+            ⭐ Recomendados para você
+            <span class="count">(${recommendedItems.length} produtos)</span>
+          </div>
+        `;
+      }
 
-    for (const line of sortedLines) {
-      const found = products.filter(p => p.line === line);
-      if (found.length > 0) {
-        recommended = found;
-        break;
+      sorted.forEach((p, index) => {
+        const isRecommended = recommendedIds.includes(p.id);
+        html += `
+          <div class="card ${isRecommended ? 'recommended' : ''} fade-in" data-product-id="${p.id}" style="animation-delay: ${Math.min(index * 0.03, 0.3)}s">
+            ${isRecommended ? '<span class="badge recommended-badge">⭐ Recomendado</span>' : `<span class="badge">${p.category}</span>`}
+            <span class="card-number">#${p.id}</span>
+            <h3>${p.name}</h3>
+            <div class="brand-line"><strong>${p.brand}</strong> · ${p.line}</div>
+            <span class="indication">${p.indication}</span>
+            <div class="subcategory">${p.subcategory}</div>
+            <div class="card-actions">
+              <a href="${p.url}" target="_blank" rel="noopener" class="url-link">🔗 Ver no Mercado Livre</a>
+              <button class="btn-saiba-mais" data-product='${JSON.stringify(p).replace(/'/g, "&#39;")}'>📖 Saiba mais</button>
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+
+      // Eventos dos botões "Saiba mais"
+      grid.querySelectorAll('.btn-saiba-mais').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const product = JSON.parse(this.dataset.product);
+          showToast(`📖 ${product.name}\nCategoria: ${product.category} | Linha: ${product.line}`, 4000);
+        });
+      });
+
+      // Aplicar visualização
+      if (isListView) {
+        grid.classList.add('view-list');
+      } else {
+        grid.classList.remove('view-list');
       }
     }
 
-    if (recommended.length === 0) {
-      for (const category of sortedCategories) {
-        const found = products.filter(p => p.category === category);
-        if (found.length > 0) {
-          recommended = found;
-          break;
+    function scrollToProduct(productId) {
+      const targetCard = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
+      if (targetCard) {
+        // Navegar para a página de produtos se não estiver nela
+        if (currentPage !== 'produtos') {
+          navigateTo('produtos');
+          // Aguardar renderização
+          setTimeout(() => {
+            const card = document.querySelector(`#page-produtos .card[data-product-id="${productId}"]`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('highlight');
+              setTimeout(() => card.classList.remove('highlight'), 800);
+            }
+          }, 400);
+        } else {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetCard.classList.add('highlight');
+          setTimeout(() => targetCard.classList.remove('highlight'), 800);
         }
       }
     }
 
-    // Fallback melhorado: busca por linhas mais populares
-    if (recommended.length === 0) {
-      const fallbackLines = ['Absolut Repair', 'Vitamino Color', 'NutriOil', 'Inforcer', 'Metal Detox', 'Curl Expression'];
-      for (const line of fallbackLines) {
+    // ============================================
+    // FILTROS
+    // ============================================
+
+    function populateLines() {
+      const lines = [...new Set(products.map(p => p.line))].sort((a, b) => a.localeCompare(b));
+      const select = document.getElementById('lineFilter');
+      if (!select) return;
+      select.innerHTML = '<option value="all">Todas</option>';
+      lines.forEach(line => {
+        const opt = document.createElement('option');
+        opt.value = line;
+        opt.textContent = line;
+        select.appendChild(opt);
+      });
+    }
+
+    function setupFilters() {
+      const categoryFilter = document.getElementById('categoryFilter');
+      const lineFilter = document.getElementById('lineFilter');
+
+      if (categoryFilter) {
+        categoryFilter.addEventListener('change', () => {
+          if (currentPage === 'produtos') {
+            renderProdutosGrid();
+            renderProdutosCarousel();
+          }
+        });
+      }
+
+      if (lineFilter) {
+        lineFilter.addEventListener('change', () => {
+          if (currentPage === 'produtos') {
+            renderProdutosGrid();
+            renderProdutosCarousel();
+          }
+        });
+      }
+
+      // Botão limpar recomendações
+      const clearBtn = document.getElementById('clearRecommendationsBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          currentRecommendations = [];
+          document.getElementById('quizResult').classList.remove('show');
+          document.getElementById('quizResultProducts').innerHTML = '';
+          document.getElementById('quizResultDesc').textContent = '';
+          clearBtn.classList.add('hidden');
+          renderProdutosGrid();
+          renderProdutosCarousel();
+          showToast('🧹 Recomendações removidas', 2000);
+        });
+      }
+    }
+
+    // ============================================
+    // VIEW TOGGLE
+    // ============================================
+
+    function setView(view) {
+      isListView = view === 'list';
+      document.querySelectorAll('.view-toggle button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+      if (currentPage === 'produtos') {
+        renderProdutosGrid();
+      }
+    }
+
+    // ============================================
+    // QUIZ
+    // ============================================
+
+    function renderQuizQuestion(index) {
+      const q = quizQuestions[index];
+      if (!q) return;
+
+      const container = document.getElementById('quizContainer');
+      const progress = document.getElementById('quizProgress');
+      const status = document.getElementById('quizStatus');
+      const counter = document.getElementById('quizCounter');
+      const prevBtn = document.getElementById('quizPrevBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const submitBtn = document.getElementById('quizSubmitBtn');
+
+      let html = `
+        <div class="quiz-question">
+          <div class="q-number">PERGUNTA ${index + 1} de ${quizQuestions.length}</div>
+          <p>${q.question}</p>
+          <div class="quiz-options" role="radiogroup">
+      `;
+
+      q.options.forEach((opt, i) => {
+        const selected = answers[q.id] === opt ? 'selected' : '';
+        const emoji = q.emojis && q.emojis[i] ? q.emojis[i] : '';
+        html += `
+          <label class="${selected}" data-value="${opt}" role="radio" aria-checked="${!!selected}">
+            <input type="radio" name="${q.id}" value="${opt}" ${selected ? 'checked' : ''}>
+            ${emoji ? `<span class="emoji" aria-hidden="true">${emoji}</span>` : ''}
+            ${opt}
+          </label>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      // Eventos das opções
+      container.querySelectorAll('.quiz-options label').forEach(label => {
+        label.addEventListener('click', function() {
+          const radio = this.querySelector('input[type="radio"]');
+          radio.checked = true;
+          answers[q.id] = radio.value;
+          this.parentElement.querySelectorAll('label').forEach(l => {
+            l.classList.remove('selected');
+            l.setAttribute('aria-checked', 'false');
+          });
+          this.classList.add('selected');
+          this.setAttribute('aria-checked', 'true');
+          updateQuizButtons();
+          updateQuizProgress();
+          updateQuizStatus();
+        });
+      });
+
+      // Progresso
+      let dots = '';
+      quizQuestions.forEach((_, i) => {
+        let cls = 'dot';
+        if (i === index) cls += ' active';
+        else if (answers[quizQuestions[i].id]) cls += ' done';
+        dots += `<span class="${cls}"></span>`;
+      });
+      progress.innerHTML = dots;
+      progress.setAttribute('aria-valuenow', Object.keys(answers).length);
+
+      // Status
+      const answered = Object.keys(answers).length;
+      if (answered === quizQuestions.length) {
+        status.textContent = '✅ Todas respondidas!';
+        status.className = 'quiz-status done';
+        document.getElementById('quizSection').classList.add('completed');
+      } else {
+        status.textContent = `Pergunta ${index + 1} de ${quizQuestions.length}`;
+        status.className = 'quiz-status';
+        document.getElementById('quizSection').classList.remove('completed');
+      }
+
+      counter.textContent = `${index + 1} / ${quizQuestions.length}`;
+
+      // Botões
+      const hasAnswer = !!answers[q.id];
+      prevBtn.disabled = index === 0;
+
+      if (index === quizQuestions.length - 1) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-flex';
+        submitBtn.disabled = !hasAnswer;
+      } else {
+        nextBtn.style.display = 'inline-flex';
+        submitBtn.style.display = 'none';
+        nextBtn.disabled = !hasAnswer;
+      }
+    }
+
+    function updateQuizButtons() {
+      const q = quizQuestions[currentQuestion];
+      if (!q) return;
+      const hasAnswer = !!answers[q.id];
+      const prevBtn = document.getElementById('quizPrevBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const submitBtn = document.getElementById('quizSubmitBtn');
+
+      prevBtn.disabled = currentQuestion === 0;
+
+      if (currentQuestion === quizQuestions.length - 1) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-flex';
+        submitBtn.disabled = !hasAnswer;
+      } else {
+        nextBtn.style.display = 'inline-flex';
+        submitBtn.style.display = 'none';
+        nextBtn.disabled = !hasAnswer;
+      }
+    }
+
+    function updateQuizProgress() {
+      const progress = document.getElementById('quizProgress');
+      let dots = '';
+      quizQuestions.forEach((q, i) => {
+        let cls = 'dot';
+        if (i === currentQuestion) cls += ' active';
+        else if (answers[q.id]) cls += ' done';
+        dots += `<span class="${cls}"></span>`;
+      });
+      progress.innerHTML = dots;
+      progress.setAttribute('aria-valuenow', Object.keys(answers).length);
+    }
+
+    function updateQuizStatus() {
+      const status = document.getElementById('quizStatus');
+      const answered = Object.keys(answers).length;
+      if (answered === quizQuestions.length) {
+        status.textContent = '✅ Todas respondidas!';
+        status.className = 'quiz-status done';
+        document.getElementById('quizSection').classList.add('completed');
+      } else {
+        status.textContent = `Pergunta ${currentQuestion + 1} de ${quizQuestions.length}`;
+        status.className = 'quiz-status';
+        document.getElementById('quizSection').classList.remove('completed');
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        renderQuizQuestion(currentQuestion);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuizQuestion(currentQuestion);
+      }
+    }
+
+    function resetQuiz() {
+      answers = {};
+      currentRecommendations = [];
+      currentQuestion = 0;
+      document.getElementById('quizResult').classList.remove('show');
+      document.getElementById('quizResultProducts').innerHTML = '';
+      document.getElementById('quizResultDesc').textContent = '';
+      document.getElementById('clearRecommendationsBtn').classList.add('hidden');
+      renderQuizQuestion(0);
+      if (currentPage === 'produtos') {
+        renderProdutosGrid();
+        renderProdutosCarousel();
+      }
+      showToast('🔄 Quiz reiniciado', 2000);
+    }
+
+    function getRecommendedProducts() {
+      const lineScores = {};
+      const categoryScores = {};
+
+      quizQuestions.forEach(q => {
+        const answer = answers[q.id];
+        if (!answer) return;
+        const mapping = q.mapping[answer];
+        if (mapping) {
+          mapping.forEach(item => {
+            if (products.some(p => p.line === item)) {
+              lineScores[item] = (lineScores[item] || 0) + 1;
+            }
+            if (products.some(p => p.category === item)) {
+              categoryScores[item] = (categoryScores[item] || 0) + 1;
+            }
+          });
+        }
+      });
+
+      const sortedLines = Object.entries(lineScores)
+        .sort((a, b) => b[1] - a[1])
+        .map(entry => entry[0]);
+
+      const sortedCategories = Object.entries(categoryScores)
+        .sort((a, b) => b[1] - a[1])
+        .map(entry => entry[0]);
+
+      let recommended = [];
+
+      for (const line of sortedLines) {
         const found = products.filter(p => p.line === line);
         if (found.length > 0) {
           recommended = found;
           break;
         }
       }
-    }
 
-    // Último fallback: pega qualquer produto
-    if (recommended.length === 0) {
-      recommended = products.slice(0, 6);
-    }
-
-    return recommended.slice(0, 6);
-  }
-
-  function submitQuiz() {
-    const allAnswered = quizQuestions.every(q => answers[q.id]);
-    if (!allAnswered) {
-      showToast('⚠️ Responda todas as 7 perguntas primeiro!', 3000);
-      return;
-    }
-
-    currentRecommendations = getRecommendedProducts();
-
-    quizResult.classList.add('show');
-    quizResultDesc.textContent = 'Com base nas suas respostas, selecionamos os melhores produtos para o seu cabelo:';
-    resultBadge.textContent = `${currentRecommendations.length} produtos`;
-
-    quizResultProducts.innerHTML = currentRecommendations.map(p => `
-      <span class="rec-card" data-product-id="${p.id}" role="listitem">
-        ✨ ${p.name}
-        <span class="badge-rec">${p.line}</span>
-      </span>
-    `).join('');
-
-    document.querySelectorAll('.rec-card').forEach(card => {
-      card.addEventListener('click', function() {
-        const productId = parseInt(this.dataset.productId);
-        scrollToProduct(productId);
-        showToast(`🔍 ${products.find(p => p.id === productId)?.name}`, 2000);
-      });
-    });
-
-    renderWithRecommendations(currentRecommendations);
-    renderCarousel(currentRecommendations);
-    clearBtn.classList.remove('hidden');
-
-    showToast(`🎯 ${currentRecommendations.length} produtos recomendados!`, 3000);
-
-    setTimeout(() => {
-      document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 400);
-  }
-
-  function scrollToProduct(productId) {
-    const targetCard = document.querySelector(`.card[data-product-id="${productId}"]`);
-    if (targetCard) {
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      targetCard.classList.add('highlight');
-      setTimeout(() => targetCard.classList.remove('highlight'), 800);
-    }
-  }
-
-  // ---------- RENDER CARROSSEL DE PRODUTOS ----------
-  function renderCarousel(recommended = []) {
-    const recommendedIds = recommended.map(p => p.id);
-
-    const sorted = [...products].sort((a, b) => {
-      const aRec = recommendedIds.includes(a.id) ? 0 : 1;
-      const bRec = recommendedIds.includes(b.id) ? 0 : 1;
-      return aRec - bRec;
-    });
-
-    carouselTrack.innerHTML = sorted.map(p => {
-      const isRecommended = recommendedIds.includes(p.id);
-      return `
-        <div class="carousel-card ${isRecommended ? 'recommended' : ''}" data-product-id="${p.id}" role="listitem">
-          ${isRecommended ? '<span class="rec-flag">⭐</span>' : ''}
-          <span class="badge-sm ${isRecommended ? 'recommended-badge' : ''}">${isRecommended ? 'Recomendado' : p.category}</span>
-          <h4>${p.name}</h4>
-          <div class="carousel-line">${p.line}</div>
-          <span class="carousel-indication">${p.indication}</span>
-        </div>
-      `;
-    }).join('');
-
-    carouselCount.textContent = `${products.length} produtos`;
-
-    document.querySelectorAll('.carousel-card').forEach(card => {
-      card.addEventListener('click', function() {
-        const productId = parseInt(this.dataset.productId);
-        scrollToProduct(productId);
-        const name = products.find(p => p.id === productId)?.name || '';
-        showToast(`🔍 ${name}`, 2000);
-      });
-    });
-  }
-
-  // ---------- RENDER GRADE ----------
-  function renderWithRecommendations(recommended) {
-    const cat = categoryFilter.value;
-    const line = lineFilter.value;
-
-    let filtered = products.filter(p => {
-      const matchCat = cat === 'all' || p.category === cat;
-      const matchLine = line === 'all' || p.line === line;
-      return matchCat && matchLine;
-    });
-
-    statsSpan.textContent = `${filtered.length} produto${filtered.length !== 1 ? 's' : ''}`;
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-message">✨ Nenhum produto encontrado com esses filtros.</div>`;
-      return;
-    }
-
-    const recommendedIds = recommended.map(p => p.id);
-    const recommendedItems = filtered.filter(p => recommendedIds.includes(p.id));
-    const otherItems = filtered.filter(p => !recommendedIds.includes(p.id));
-    const sorted = [...recommendedItems, ...otherItems];
-
-    let html = '';
-
-    if (recommendedItems.length > 0) {
-      html += `
-        <div class="recommended-section-title fade-in">
-          ⭐ Recomendados para você
-          <span class="count">(${recommendedItems.length} produtos)</span>
-        </div>
-      `;
-    }
-
-    sorted.forEach((p, index) => {
-      const isRecommended = recommendedIds.includes(p.id);
-      html += `
-      <div class="card ${isRecommended ? 'recommended' : ''} fade-in" data-product-id="${p.id}" style="animation-delay: ${Math.min(index * 0.03, 0.3)}s">
-        ${isRecommended ? '<span class="badge recommended-badge">⭐ Recomendado</span>' : `<span class="badge">${p.category}</span>`}
-        <span class="card-number">#${p.id}</span>
-        <h3>${p.name}</h3>
-        <div class="brand-line"><strong>${p.brand}</strong> · ${p.line}</div>
-        <span class="indication">${p.indication}</span>
-        <div class="subcategory">${p.subcategory}</div>
-        <div class="card-actions">
-          <a href="${p.url}" target="_blank" rel="noopener" class="url-link">🔗 Ver no Mercado Livre</a>
-          <button class="btn-saiba-mais" data-product='${JSON.stringify(p).replace(/'/g, "&#39;")}'>📖 Saiba mais</button>
-        </div>
-      </div>
-    `;
-    });
-
-    grid.innerHTML = html;
-
-    document.querySelectorAll('.btn-saiba-mais').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const product = JSON.parse(this.dataset.product);
-        showToast(
-          `📖 ${product.name}\nCategoria: ${product.category} | Linha: ${product.line}`,
-          4000
-        );
-      });
-    });
-
-    // Aplicar visualização atual
-    if (isListView) {
-      grid.classList.add('view-list');
-    } else {
-      grid.classList.remove('view-list');
-    }
-  }
-
-  function render() {
-    const cat = categoryFilter.value;
-    const line = lineFilter.value;
-
-    const filtered = products.filter(p => {
-      const matchCat = cat === 'all' || p.category === cat;
-      const matchLine = line === 'all' || p.line === line;
-      return matchCat && matchLine;
-    });
-
-    statsSpan.textContent = `${filtered.length} produto${filtered.length !== 1 ? 's' : ''}`;
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-message">✨ Nenhum produto encontrado com esses filtros.</div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map((p, index) => `
-      <div class="card fade-in" data-product-id="${p.id}" style="animation-delay: ${Math.min(index * 0.02, 0.3)}s">
-        <span class="badge">${p.category}</span>
-        <span class="card-number">#${p.id}</span>
-        <h3>${p.name}</h3>
-        <div class="brand-line"><strong>${p.brand}</strong> · ${p.line}</div>
-        <span class="indication">${p.indication}</span>
-        <div class="subcategory">${p.subcategory}</div>
-        <div class="card-actions">
-          <a href="${p.url}" target="_blank" rel="noopener" class="url-link">🔗 Ver no Mercado Livre</a>
-          <button class="btn-saiba-mais" data-product='${JSON.stringify(p).replace(/'/g, "&#39;")}'>📖 Saiba mais</button>
-        </div>
-      </div>
-    `).join('');
-
-    document.querySelectorAll('.btn-saiba-mais').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const product = JSON.parse(this.dataset.product);
-        showToast(
-          `📖 ${product.name}\nCategoria: ${product.category} | Linha: ${product.line}`,
-          4000
-        );
-      });
-    });
-
-    // Aplicar visualização atual
-    if (isListView) {
-      grid.classList.add('view-list');
-    } else {
-      grid.classList.remove('view-list');
-    }
-  }
-
-  function clearRecommendations() {
-    currentRecommendations = [];
-    quizResult.classList.remove('show');
-    quizResultProducts.innerHTML = '';
-    quizResultDesc.textContent = '';
-    clearBtn.classList.add('hidden');
-    render();
-    renderCarousel();
-    showToast('🧹 Recomendações removidas', 2000);
-  }
-
-  // ---------- VIEW TOGGLE ----------
-  document.querySelectorAll('.view-toggle button').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      isListView = this.dataset.view === 'list';
-      
-      if (isListView) {
-        grid.classList.add('view-list');
-      } else {
-        grid.classList.remove('view-list');
+      if (recommended.length === 0) {
+        for (const category of sortedCategories) {
+          const found = products.filter(p => p.category === category);
+          if (found.length > 0) {
+            recommended = found;
+            break;
+          }
+        }
       }
-    });
-  });
 
-  // ---------- NAVEGAÇÃO DO CARROSSEL DE CORES ----------
-  function scrollColorCarousel(direction) {
-    const scrollAmount = 280 + 20; // largura do card + gap
-    colorTrack.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-  }
+      if (recommended.length === 0) {
+        const fallbackLines = ['Absolut Repair', 'Vitamino Color', 'NutriOil', 'Inforcer', 'Metal Detox', 'Curl Expression'];
+        for (const line of fallbackLines) {
+          const found = products.filter(p => p.line === line);
+          if (found.length > 0) {
+            recommended = found;
+            break;
+          }
+        }
+      }
 
-  // ---------- EVENTOS ----------
-  categoryFilter.addEventListener('change', () => {
-    if (currentRecommendations.length > 0) {
-      renderWithRecommendations(currentRecommendations);
-    } else {
-      render();
+      if (recommended.length === 0) {
+        recommended = products.slice(0, 6);
+      }
+
+      return recommended.slice(0, 6);
     }
-  });
 
-  lineFilter.addEventListener('change', () => {
-    if (currentRecommendations.length > 0) {
-      renderWithRecommendations(currentRecommendations);
-    } else {
-      render();
+    function submitQuiz() {
+      const allAnswered = quizQuestions.every(q => answers[q.id]);
+      if (!allAnswered) {
+        showToast('⚠️ Responda todas as 7 perguntas primeiro!', 3000);
+        return;
+      }
+
+      currentRecommendations = getRecommendedProducts();
+
+      const result = document.getElementById('quizResult');
+      const resultBadge = document.getElementById('resultBadge');
+      const resultProducts = document.getElementById('quizResultProducts');
+
+      result.classList.add('show');
+      resultBadge.textContent = `${currentRecommendations.length} produtos`;
+
+      resultProducts.innerHTML = currentRecommendations.map(p => `
+        <span class="rec-card" data-product-id="${p.id}" role="listitem">
+          ✨ ${p.name}
+          <span class="badge-rec">${p.line}</span>
+        </span>
+      `).join('');
+
+      resultProducts.querySelectorAll('.rec-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const productId = parseInt(this.dataset.productId);
+          scrollToProduct(productId);
+          showToast(`🔍 ${products.find(p => p.id === productId)?.name}`, 2000);
+        });
+      });
+
+      document.getElementById('clearRecommendationsBtn').classList.remove('hidden');
+
+      showToast(`🎯 ${currentRecommendations.length} produtos recomendados!`, 3000);
+
+      // Atualizar carrossel e grade se estiver na página de produtos
+      if (currentPage === 'produtos') {
+        renderProdutosGrid();
+        renderProdutosCarousel();
+      }
+
+      setTimeout(() => {
+        if (currentPage === 'produtos') {
+          document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          navigateTo('produtos');
+        }
+      }, 500);
     }
-  });
 
-  quizPrevBtn.addEventListener('click', prevQuestion);
-  quizNextBtn.addEventListener('click', nextQuestion);
-  quizSubmitBtn.addEventListener('click', submitQuiz);
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
 
-  quizResetBtn.addEventListener('click', () => {
-    answers = {};
-    currentRecommendations = [];
-    currentQuestion = 0;
-    quizResult.classList.remove('show');
-    quizResultProducts.innerHTML = '';
-    quizResultDesc.textContent = '';
-    clearBtn.classList.add('hidden');
-    renderQuizQuestion(0);
-    render();
-    renderCarousel();
-    showToast('🔄 Quiz reiniciado', 2000);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+    function init() {
+      populateLines();
+      setupFilters();
 
-  clearBtn.addEventListener('click', clearRecommendations);
+      // Renderizar página inicial
+      renderHomeCarousel();
+      renderHomeColors();
+      renderProdutosCarousel();
+      renderProdutosGrid();
+      renderColoracaoColors();
+      renderQuizQuestion(0);
 
-  // Carrossel de produtos
-  document.getElementById('carouselPrev').addEventListener('click', () => {
-    carouselTrack.scrollBy({ left: -240, behavior: 'smooth' });
-  });
+      // Expor funções globalmente
+      window.navigateTo = navigateTo;
+      window.scrollCarousel = scrollCarousel;
+      window.scrollColorCarousel = scrollColorCarousel;
+      window.toggleColorDetails = toggleColorDetails;
+      window.showToast = showToast;
+      window.setView = setView;
+      window.nextQuestion = nextQuestion;
+      window.prevQuestion = prevQuestion;
+      window.resetQuiz = resetQuiz;
+      window.submitQuiz = submitQuiz;
+      window.scrollToProduct = scrollToProduct;
 
-  document.getElementById('carouselNext').addEventListener('click', () => {
-    carouselTrack.scrollBy({ left: 240, behavior: 'smooth' });
-  });
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' && currentPage === 'produtos') {
+          const track = document.getElementById('produtosCarouselTrack');
+          if (track) track.scrollBy({ left: -236, behavior: 'smooth' });
+        }
+        if (e.key === 'ArrowRight' && currentPage === 'produtos') {
+          const track = document.getElementById('produtosCarouselTrack');
+          if (track) track.scrollBy({ left: 236, behavior: 'smooth' });
+        }
+      });
 
-  // Carrossel de cores
-  document.getElementById('colorPrev').addEventListener('click', () => scrollColorCarousel(-1));
-  document.getElementById('colorNext').addEventListener('click', () => scrollColorCarousel(1));
-
-  // Keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (e.target.closest('.carousel-track')) {
-      if (e.key === 'ArrowLeft') carouselTrack.scrollBy({ left: -240, behavior: 'smooth' });
-      if (e.key === 'ArrowRight') carouselTrack.scrollBy({ left: 240, behavior: 'smooth' });
+      console.log('🚀 L\'Oréal Professionnel App iniciado!');
+      console.log(`📦 ${products.length} produtos carregados`);
+      console.log(`🎨 ${colorData.length} técnicas de coloração`);
+      console.log(`🧐 ${quizQuestions.length} perguntas no quiz`);
     }
-    if (e.target.closest('.color-carousel-track')) {
-      if (e.key === 'ArrowLeft') scrollColorCarousel(-1);
-      if (e.key === 'ArrowRight') scrollColorCarousel(1);
-    }
-  });
 
-  // ---------- INICIALIZA ----------
-  renderColorCards();
-  renderQuizQuestion(0);
-  render();
-  renderCarousel();
-
-  // Expor funções globalmente para onclick
-  window.toggleColorDetails = toggleColorDetails;
-  window.showToast = showToast;
-</script>
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
 </body>
 </html>
